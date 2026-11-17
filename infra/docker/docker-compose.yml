@@ -1,0 +1,63 @@
+version: "3.9"
+
+services:
+  dlp-postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-dlp}
+      POSTGRES_USER: ${POSTGRES_USER:-dlp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dlp}
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-dlp}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  dlp-redis:
+    image: redis:7.2-alpine
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  dlp-backend:
+    build:
+      context: ../../backend
+      dockerfile: Dockerfile
+    env_file: [../../.env]
+    environment:
+      POSTGRES_HOST: dlp-postgres
+      REDIS_URL: redis://dlp-redis:6379/0
+    depends_on:
+      dlp-postgres: { condition: service_healthy }
+      dlp-redis: { condition: service_healthy }
+    ports: ["8000:8000"]
+
+  dlp-frontend:
+    build:
+      context: ../../frontend
+      dockerfile: Dockerfile
+    depends_on: [dlp-backend]
+    ports: ["3000:80"]
+
+  dlp-n8n:
+    image: n8nio/n8n:1.40
+    environment:
+      N8N_BASIC_AUTH_ACTIVE: "true"
+      N8N_BASIC_AUTH_USER: admin
+      N8N_BASIC_AUTH_PASSWORD: ChangeMe_N8N_2025!
+      N8N_ENCRYPTION_KEY: ChangeMe_N8N_Encryption_Key_2025!
+    ports: ["5678:5678"]
+    volumes: ["n8ndata:/home/node/.n8n"]
+
+  dlp-langflow:
+    image: langflowai/langflow:1.0
+    ports: ["7860:7860"]
+
+volumes:
+  pgdata:
+  n8ndata:

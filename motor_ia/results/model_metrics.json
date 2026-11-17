@@ -1,0 +1,1410 @@
+{
+  "updated_at": "2026-11-17T10:23:43+00:00",
+  "selection_criterion": "mayor F1-macro en validación cruzada anidada (ai4privacy es)",
+  "tiebreak_criterion": "mayor F1 en entidades críticas (DNI/NIE, IBAN/cuenta, credenciales, tarjeta)",
+  "models": {
+    "OpenMed": {
+      "model": "OpenMed",
+      "subtask": "A",
+      "kind": "token_classification",
+      "hf_id": "OpenMed/OpenMed-PII-Spanish-ModernMed-Base-149M-v1",
+      "status": "completed",
+      "cv": {
+        "n_outer_folds": 2,
+        "n_inner_folds": 2,
+        "f1_macro": {
+          "mean": 2.4844720496894407e-05,
+          "std": 3.513574068007689e-05,
+          "ci_lower": -0.0002908373847496818,
+          "ci_upper": 0.0003405268257434706,
+          "n": 2
+        },
+        "critical_f1": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 2
+        },
+        "completed_at": "2026-11-15T22:37:38+00:00"
+      },
+      "best_hyperparameters": {
+        "learning_rate": 4.436022619047799e-05,
+        "batch_size": 32,
+        "epochs": 1,
+        "warmup_ratio": 0.17435348719176416,
+        "weight_decay": 0.09091314579046256
+      },
+      "reserved_test": {
+        "f1_macro": 2.5615417159043787e-05,
+        "f1_micro": 6.769629507847935e-05,
+        "precision_micro": 3.498460677301987e-05,
+        "recall_micro": 0.0010419767788032153,
+        "critical_f1": 0.0,
+        "n_documents": 6229,
+        "per_type": {
+          "address": {
+            "precision": 3.97456279809221e-05,
+            "recall": 0.0012165450121654502,
+            "f1": 7.697636825494572e-05,
+            "tp": 1,
+            "fp": 25159,
+            "fn": 821
+          },
+          "bank_account": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 3445,
+            "fn": 337
+          },
+          "credit_card": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 414,
+            "fn": 230
+          },
+          "date_of_birth": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 28828,
+            "fn": 287
+          },
+          "driver_license": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1053,
+            "fn": 224
+          },
+          "email": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 3372,
+            "fn": 630
+          },
+          "location": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 32610,
+            "fn": 660
+          },
+          "national_id": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1177,
+            "fn": 354
+          },
+          "password": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 5775,
+            "fn": 208
+          },
+          "person_name": {
+            "precision": 9.754828640176887e-05,
+            "recall": 0.0018393623543838135,
+            "f1": 0.00018527095877721167,
+            "tp": 3,
+            "fp": 30751,
+            "fn": 1628
+          },
+          "phone": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 4721,
+            "fn": 395
+          },
+          "social_security": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 932,
+            "fn": 214
+          },
+          "tax_id": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 178,
+            "fn": 134
+          },
+          "username": {
+            "precision": 4.8646807958617784e-05,
+            "recall": 0.005067567567567568,
+            "f1": 9.636851319445561e-05,
+            "tp": 3,
+            "fp": 61666,
+            "fn": 589
+          }
+        },
+        "token_f1_macro": 0.027426771906121,
+        "token_f1_micro": 0.01208442100989884,
+        "token_backend": "seqeval"
+      },
+      "external": {
+        "f1_macro": 0.0,
+        "f1_micro": 0.0,
+        "precision_micro": 0.0,
+        "recall_micro": 0.0,
+        "critical_f1": 0.0,
+        "n_documents": 2,
+        "per_type": {
+          "address": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 37,
+            "fn": 0
+          },
+          "bank_account": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "date_of_birth": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 41,
+            "fn": 86
+          },
+          "email": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "location": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 68,
+            "fn": 0
+          },
+          "password": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "person_name": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 47,
+            "fn": 57
+          },
+          "username": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 125,
+            "fn": 0
+          }
+        },
+        "token_f1_macro": 0.0,
+        "token_f1_micro": 0.0,
+        "token_backend": "seqeval"
+      },
+      "evaluated_at": "2026-11-17T04:49:15+00:00",
+      "model_dir": "checkpoints/OpenMed/full"
+    },
+    "BETO": {
+      "model": "BETO",
+      "subtask": "B",
+      "kind": "token_classification",
+      "hf_id": "dccuchile/bert-base-spanish-wwm-cased",
+      "status": "completed",
+      "cv": {
+        "n_outer_folds": 2,
+        "n_inner_folds": 2,
+        "f1_macro": {
+          "mean": 0.0003119151590767312,
+          "std": 0.00044111464827607463,
+          "ci_lower": -0.0036513427124687135,
+          "ci_upper": 0.004275173030622176,
+          "n": 2
+        },
+        "critical_f1": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 2
+        },
+        "completed_at": "2026-11-15T23:04:10+00:00"
+      },
+      "best_hyperparameters": {
+        "learning_rate": 4.6118889117255116e-05,
+        "batch_size": 16,
+        "epochs": 1,
+        "warmup_ratio": 0.18412329279411152,
+        "weight_decay": 0.0021918950943380145
+      },
+      "reserved_test": {
+        "f1_macro": 0.0011140575995582506,
+        "f1_micro": 0.0020768431983385254,
+        "precision_micro": 0.0010998002762698294,
+        "recall_micro": 0.01860672819291456,
+        "critical_f1": 0.0007857774285433652,
+        "n_documents": 6229,
+        "per_type": {
+          "address": {
+            "precision": 0.0011870845204178537,
+            "recall": 0.006082725060827251,
+            "f1": 0.001986491855383393,
+            "tp": 5,
+            "fp": 4207,
+            "fn": 817
+          },
+          "bank_account": {
+            "precision": 0.0008058017727639,
+            "recall": 0.01483679525222552,
+            "f1": 0.0015285845307245489,
+            "tp": 5,
+            "fp": 6200,
+            "fn": 332
+          },
+          "credit_card": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 673,
+            "fn": 230
+          },
+          "date_of_birth": {
+            "precision": 0.00039087947882736156,
+            "recall": 0.010452961672473868,
+            "f1": 0.0007535795026375282,
+            "tp": 3,
+            "fp": 7672,
+            "fn": 284
+          },
+          "driver_license": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 330,
+            "fn": 224
+          },
+          "email": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 8688,
+            "fn": 630
+          },
+          "location": {
+            "precision": 0.001325329383332034,
+            "recall": 0.025757575757575757,
+            "f1": 0.002520946096240825,
+            "tp": 17,
+            "fp": 12810,
+            "fn": 643
+          },
+          "national_id": {
+            "precision": 0.0008228195282501371,
+            "recall": 0.00847457627118644,
+            "f1": 0.0015,
+            "tp": 3,
+            "fp": 3643,
+            "fn": 351
+          },
+          "password": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 7342,
+            "fn": 208
+          },
+          "person_name": {
+            "precision": 0.0038262052546552162,
+            "recall": 0.05518087063151441,
+            "f1": 0.00715620403132827,
+            "tp": 90,
+            "fp": 23432,
+            "fn": 1541
+          },
+          "phone": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 12174,
+            "fn": 395
+          },
+          "social_security": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 442,
+            "fn": 214
+          },
+          "tax_id": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 23,
+            "fn": 134
+          },
+          "username": {
+            "precision": 7.722604062089736e-05,
+            "recall": 0.0033783783783783786,
+            "f1": 0.00015100037750094376,
+            "tp": 2,
+            "fp": 25896,
+            "fn": 590
+          }
+        },
+        "token_f1_macro": 0.004690901583141031,
+        "token_f1_micro": 0.006771129333441583,
+        "token_backend": "seqeval"
+      },
+      "external": {
+        "f1_macro": 0.0015232292460015233,
+        "f1_micro": 0.004282655246252677,
+        "precision_micro": 0.0030864197530864196,
+        "recall_micro": 0.006993006993006993,
+        "critical_f1": 0.0,
+        "n_documents": 2,
+        "per_type": {
+          "address": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 27,
+            "fn": 0
+          },
+          "bank_account": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 10,
+            "fn": 0
+          },
+          "credit_card": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 7,
+            "fn": 0
+          },
+          "date_of_birth": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 24,
+            "fn": 86
+          },
+          "driver_license": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "email": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 16,
+            "fn": 0
+          },
+          "location": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 78,
+            "fn": 0
+          },
+          "national_id": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 6,
+            "fn": 0
+          },
+          "password": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 24,
+            "fn": 0
+          },
+          "person_name": {
+            "precision": 0.022727272727272728,
+            "recall": 0.017543859649122806,
+            "f1": 0.019801980198019802,
+            "tp": 1,
+            "fp": 43,
+            "fn": 56
+          },
+          "phone": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 18,
+            "fn": 0
+          },
+          "social_security": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 3,
+            "fn": 0
+          },
+          "username": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 66,
+            "fn": 0
+          }
+        },
+        "token_f1_macro": 0.0,
+        "token_f1_micro": 0.0,
+        "token_backend": "seqeval"
+      },
+      "evaluated_at": "2026-11-17T06:31:23+00:00",
+      "model_dir": "checkpoints/BETO/full"
+    },
+    "BardsAI": {
+      "model": "BardsAI",
+      "subtask": "C",
+      "kind": "token_classification",
+      "hf_id": "BardsAI/eu-pii-anonimization-multilang-v2",
+      "status": "completed",
+      "cv": {
+        "n_outer_folds": 2,
+        "n_inner_folds": 2,
+        "f1_macro": {
+          "mean": 0.00017917810496833575,
+          "std": 0.00025339610612653044,
+          "ci_lower": -0.002097495580999138,
+          "ci_upper": 0.0024558517909358092,
+          "n": 2
+        },
+        "critical_f1": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 2
+        },
+        "completed_at": "2026-11-16T17:58:32+00:00"
+      },
+      "best_hyperparameters": {
+        "learning_rate": 1.2703731978864357e-05,
+        "batch_size": 16,
+        "epochs": 1,
+        "warmup_ratio": 0.16798498043743762,
+        "weight_decay": 0.08813676722328237
+      },
+      "reserved_test": {
+        "f1_macro": 0.00012759066236442827,
+        "f1_micro": 0.0002092816407680636,
+        "precision_micro": 0.00010845281218141987,
+        "recall_micro": 0.002977076510866329,
+        "critical_f1": 0.0,
+        "n_documents": 6229,
+        "per_type": {
+          "address": {
+            "precision": 0.00018028412778538978,
+            "recall": 0.006082725060827251,
+            "f1": 0.00035018910211514223,
+            "tp": 5,
+            "fp": 27729,
+            "fn": 817
+          },
+          "bank_account": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 21746,
+            "fn": 337
+          },
+          "credit_card": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1409,
+            "fn": 230
+          },
+          "date_of_birth": {
+            "precision": 8.699056152407464e-05,
+            "recall": 0.006968641114982578,
+            "f1": 0.00017183606839075522,
+            "tp": 2,
+            "fp": 22989,
+            "fn": 285
+          },
+          "driver_license": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1244,
+            "fn": 224
+          },
+          "email": {
+            "precision": 0.00044176115446915035,
+            "recall": 0.014285714285714285,
+            "f1": 0.0008570204256534782,
+            "tp": 9,
+            "fp": 20364,
+            "fn": 621
+          },
+          "location": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 5147,
+            "fn": 660
+          },
+          "national_id": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 15606,
+            "fn": 354
+          },
+          "password": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 7854,
+            "fn": 208
+          },
+          "person_name": {
+            "precision": 3.939799858167205e-05,
+            "recall": 0.0006131207847946045,
+            "f1": 7.403842594306445e-05,
+            "tp": 1,
+            "fp": 25381,
+            "fn": 1630
+          },
+          "phone": {
+            "precision": 0.00017032873445750298,
+            "recall": 0.007594936708860759,
+            "f1": 0.0003331852509995558,
+            "tp": 3,
+            "fp": 17610,
+            "fn": 392
+          },
+          "social_security": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 6966,
+            "fn": 214
+          },
+          "tax_id": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 5608,
+            "fn": 134
+          },
+          "username": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 4739,
+            "fn": 592
+          }
+        },
+        "token_f1_macro": 0.004100970659094306,
+        "token_f1_micro": 0.0059721910284419215,
+        "token_backend": "seqeval"
+      },
+      "external": {
+        "f1_macro": 0.0,
+        "f1_micro": 0.0,
+        "precision_micro": 0.0,
+        "recall_micro": 0.0,
+        "critical_f1": 0.0,
+        "n_documents": 2,
+        "per_type": {
+          "address": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 33,
+            "fn": 0
+          },
+          "bank_account": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 7,
+            "fn": 0
+          },
+          "date_of_birth": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 51,
+            "fn": 86
+          },
+          "driver_license": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "email": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 38,
+            "fn": 0
+          },
+          "location": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 16,
+            "fn": 0
+          },
+          "national_id": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 22,
+            "fn": 0
+          },
+          "password": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 10,
+            "fn": 0
+          },
+          "person_name": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 171,
+            "fn": 57
+          },
+          "phone": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 18,
+            "fn": 0
+          },
+          "social_security": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 15,
+            "fn": 0
+          },
+          "tax_id": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 7,
+            "fn": 0
+          },
+          "username": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 12,
+            "fn": 0
+          }
+        },
+        "token_f1_macro": 0.0,
+        "token_f1_micro": 0.0,
+        "token_backend": "seqeval"
+      },
+      "evaluated_at": "2026-11-17T09:57:53+00:00",
+      "model_dir": "checkpoints/BardsAI/full"
+    },
+    "Hibrido-1": {
+      "model": "Hibrido-1",
+      "subtask": "D",
+      "kind": "hybrid",
+      "hf_id": "OpenMed/OpenMed-PII-Spanish-ModernMed-Base-149M-v1",
+      "status": "completed",
+      "cv": {
+        "n_outer_folds": 2,
+        "n_inner_folds": 2,
+        "f1_macro": {
+          "mean": 0.011712135347643416,
+          "std": 0.0018607099557037957,
+          "ci_lower": -0.005005680320973146,
+          "ci_upper": 0.028429951016259978,
+          "n": 2
+        },
+        "critical_f1": {
+          "mean": 0.020160003824461377,
+          "std": 0.0014939802002565438,
+          "ci_lower": 0.006737124281150291,
+          "ci_upper": 0.03358288336777246,
+          "n": 2
+        },
+        "completed_at": "2026-11-16T19:24:13+00:00"
+      },
+      "best_hyperparameters": {
+        "learning_rate": 3.265564738149689e-05,
+        "batch_size": 32,
+        "epochs": 1,
+        "warmup_ratio": 0.043732587495521114,
+        "weight_decay": 0.027781953661724756
+      },
+      "reserved_test": {
+        "f1_macro": 0.023172793401870347,
+        "f1_micro": 0.003331077915994379,
+        "precision_micro": 0.001720219914477703,
+        "recall_micro": 0.052396546591247393,
+        "critical_f1": 0.036420215524693135,
+        "n_documents": 6229,
+        "per_type": {
+          "address": {
+            "precision": 9.51339009656091e-05,
+            "recall": 0.0024330900243309003,
+            "f1": 0.00018310826276035703,
+            "tp": 2,
+            "fp": 21021,
+            "fn": 820
+          },
+          "bank_account": {
+            "precision": 0.00039635354736424893,
+            "recall": 0.002967359050445104,
+            "f1": 0.0006993006993006993,
+            "tp": 1,
+            "fp": 2522,
+            "fn": 336
+          },
+          "company_id": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 223,
+            "fn": 0
+          },
+          "credit_card": {
+            "precision": 0.1061865189289012,
+            "recall": 0.5,
+            "f1": 0.17517136329017519,
+            "tp": 115,
+            "fp": 968,
+            "fn": 115
+          },
+          "date_of_birth": {
+            "precision": 0.00012405408758218582,
+            "recall": 0.010452961672473868,
+            "f1": 0.00024519820187985286,
+            "tp": 3,
+            "fp": 24180,
+            "fn": 284
+          },
+          "driver_license": {
+            "precision": 0.0007639419404125286,
+            "recall": 0.004464285714285714,
+            "f1": 0.001304631441617743,
+            "tp": 1,
+            "fp": 1308,
+            "fn": 223
+          },
+          "email": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 3581,
+            "fn": 630
+          },
+          "financial_document": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 128,
+            "fn": 0
+          },
+          "iban": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 261,
+            "fn": 0
+          },
+          "location": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 37707,
+            "fn": 660
+          },
+          "national_id": {
+            "precision": 0.14550853749072012,
+            "recall": 0.5536723163841808,
+            "f1": 0.23045267489711938,
+            "tp": 196,
+            "fp": 1151,
+            "fn": 158
+          },
+          "passport": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 167,
+            "fn": 0
+          },
+          "password": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 7794,
+            "fn": 208
+          },
+          "person_name": {
+            "precision": 0.0006426735218508997,
+            "recall": 0.00797057020232986,
+            "f1": 0.0011894414200100643,
+            "tp": 13,
+            "fp": 20215,
+            "fn": 1618
+          },
+          "phone": {
+            "precision": 0.0011947431302270011,
+            "recall": 0.010126582278481013,
+            "f1": 0.0021373230029388193,
+            "tp": 4,
+            "fp": 3344,
+            "fn": 391
+          },
+          "social_security": {
+            "precision": 0.0033222591362126247,
+            "recall": 0.014018691588785047,
+            "f1": 0.005371530886302597,
+            "tp": 3,
+            "fp": 900,
+            "fn": 211
+          },
+          "tax_id": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 693,
+            "fn": 134
+          },
+          "username": {
+            "precision": 0.0001792022937893605,
+            "recall": 0.02364864864864865,
+            "f1": 0.00035570913156156314,
+            "tp": 14,
+            "fp": 78110,
+            "fn": 578
+          }
+        },
+        "token_f1_macro": null,
+        "token_f1_micro": null,
+        "token_backend": null
+      },
+      "external": {
+        "f1_macro": 0.0,
+        "f1_micro": 0.0,
+        "precision_micro": 0.0,
+        "recall_micro": 0.0,
+        "critical_f1": 0.0,
+        "n_documents": 2,
+        "per_type": {
+          "address": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 26,
+            "fn": 0
+          },
+          "date_of_birth": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 23,
+            "fn": 86
+          },
+          "email": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "location": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 61,
+            "fn": 0
+          },
+          "password": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 11,
+            "fn": 0
+          },
+          "person_name": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 48,
+            "fn": 57
+          },
+          "phone": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "username": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 157,
+            "fn": 0
+          }
+        },
+        "token_f1_macro": null,
+        "token_f1_micro": null,
+        "token_backend": null
+      },
+      "evaluated_at": "2026-11-17T10:13:16+00:00",
+      "model_dir": "checkpoints/Hibrido-1/full"
+    },
+    "Hibrido-2": {
+      "model": "Hibrido-2",
+      "subtask": "E",
+      "kind": "hybrid",
+      "hf_id": "dccuchile/bert-base-spanish-wwm-cased",
+      "status": "completed",
+      "cv": {
+        "n_outer_folds": 2,
+        "n_inner_folds": 2,
+        "f1_macro": {
+          "mean": 0.017706739938188817,
+          "std": 0.010631809993098845,
+          "ci_lower": -0.07781628295075645,
+          "ci_upper": 0.11322976282713408,
+          "n": 2
+        },
+        "critical_f1": {
+          "mean": 0.01933520576462208,
+          "std": 0.008137950481098312,
+          "ci_lower": -0.05378137838987711,
+          "ci_upper": 0.09245178991912127,
+          "n": 2
+        },
+        "completed_at": "2026-11-17T03:15:11+00:00"
+      },
+      "best_hyperparameters": {
+        "learning_rate": 4.28949363325017e-05,
+        "batch_size": 8,
+        "epochs": 1,
+        "warmup_ratio": 0.02988901276765952,
+        "weight_decay": 0.06164605147034224
+      },
+      "reserved_test": {
+        "f1_macro": 0.02152404488668456,
+        "f1_micro": 0.027349612196524497,
+        "precision_micro": 0.01435089785104504,
+        "recall_micro": 0.2902649598094671,
+        "critical_f1": 0.025565788326893466,
+        "n_documents": 6229,
+        "per_type": {
+          "address": {
+            "precision": 0.0003933910306845004,
+            "recall": 0.0012165450121654502,
+            "f1": 0.0005945303210463733,
+            "tp": 1,
+            "fp": 2541,
+            "fn": 821
+          },
+          "bank_account": {
+            "precision": 0.006873072970195272,
+            "recall": 0.31750741839762614,
+            "f1": 0.013454888399874252,
+            "tp": 107,
+            "fp": 15461,
+            "fn": 230
+          },
+          "company_id": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 223,
+            "fn": 0
+          },
+          "credit_card": {
+            "precision": 0.018890376320095197,
+            "recall": 0.5521739130434783,
+            "f1": 0.03653099381561917,
+            "tp": 127,
+            "fp": 6596,
+            "fn": 103
+          },
+          "date_of_birth": {
+            "precision": 0.021212121212121213,
+            "recall": 0.21951219512195122,
+            "f1": 0.03868590727663494,
+            "tp": 63,
+            "fp": 2907,
+            "fn": 224
+          },
+          "driver_license": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 774,
+            "fn": 224
+          },
+          "email": {
+            "precision": 0.025775321676014516,
+            "recall": 0.9920634920634921,
+            "f1": 0.050245196559208935,
+            "tp": 625,
+            "fp": 23623,
+            "fn": 5
+          },
+          "financial_document": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 128,
+            "fn": 0
+          },
+          "iban": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 261,
+            "fn": 0
+          },
+          "location": {
+            "precision": 0.0202843751230848,
+            "recall": 0.7803030303030303,
+            "f1": 0.03954086529233367,
+            "tp": 515,
+            "fp": 24874,
+            "fn": 145
+          },
+          "misc": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 7958,
+            "fn": 0
+          },
+          "national_id": {
+            "precision": 0.09258384506376949,
+            "recall": 0.5536723163841808,
+            "f1": 0.1586402266288952,
+            "tp": 196,
+            "fp": 1921,
+            "fn": 158
+          },
+          "organization": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2500,
+            "fn": 0
+          },
+          "passport": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 167,
+            "fn": 0
+          },
+          "password": {
+            "precision": 0.002581311306143521,
+            "recall": 0.04807692307692308,
+            "f1": 0.004899559039686428,
+            "tp": 10,
+            "fp": 3864,
+            "fn": 198
+          },
+          "person_name": {
+            "precision": 0.05643939393939394,
+            "recall": 0.18270999386879216,
+            "f1": 0.08623932860656924,
+            "tp": 298,
+            "fp": 4982,
+            "fn": 1333
+          },
+          "phone": {
+            "precision": 0.00011995201919232307,
+            "recall": 0.007594936708860759,
+            "f1": 0.00023617398149970476,
+            "tp": 3,
+            "fp": 25007,
+            "fn": 392
+          },
+          "social_security": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 3578,
+            "fn": 214
+          },
+          "tax_id": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 86,
+            "fn": 134
+          },
+          "username": {
+            "precision": 0.0007711289327575571,
+            "recall": 0.008445945945945946,
+            "f1": 0.0014132278123233468,
+            "tp": 5,
+            "fp": 6479,
+            "fn": 587
+          }
+        },
+        "token_f1_macro": null,
+        "token_f1_micro": null,
+        "token_backend": null
+      },
+      "external": {
+        "f1_macro": 0.010833333333333334,
+        "f1_micro": 0.015339233038348084,
+        "precision_micro": 0.008376288659793814,
+        "recall_micro": 0.09090909090909091,
+        "critical_f1": 0.0,
+        "n_documents": 2,
+        "per_type": {
+          "address": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 33,
+            "fn": 0
+          },
+          "bank_account": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 48,
+            "fn": 0
+          },
+          "credit_card": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 37,
+            "fn": 0
+          },
+          "date_of_birth": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 23,
+            "fn": 86
+          },
+          "driver_license": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "email": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 47,
+            "fn": 0
+          },
+          "location": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 358,
+            "fn": 0
+          },
+          "misc": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 445,
+            "fn": 0
+          },
+          "national_id": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "organization": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 372,
+            "fn": 0
+          },
+          "password": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 24,
+            "fn": 0
+          },
+          "person_name": {
+            "precision": 0.1262135922330097,
+            "recall": 0.22807017543859648,
+            "f1": 0.1625,
+            "tp": 13,
+            "fp": 90,
+            "fn": 44
+          },
+          "phone": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 33,
+            "fn": 0
+          },
+          "social_security": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 9,
+            "fn": 0
+          },
+          "username": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 13,
+            "fn": 0
+          }
+        },
+        "token_f1_macro": null,
+        "token_f1_micro": null,
+        "token_backend": null
+      },
+      "evaluated_at": "2026-11-17T10:23:43+00:00",
+      "model_dir": "checkpoints/Hibrido-2/full"
+    }
+  },
+  "best_model": null,
+  "ranking": []
+}

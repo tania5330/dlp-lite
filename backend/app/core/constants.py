@@ -1,0 +1,5 @@
+SEVERITIES = ["low", "medium", "high", "critical"]
+CATEGORIES = ["pii", "credentials", "financial"]
+FINDING_STATUSES = ["open", "quarantined", "false_positive", "closed", "reviewing"]
+REPORT_KINDS = ["pdf", "word", "excel"]
+REPORT_STATUSES = ["pending", "processing", "ready", "error"]

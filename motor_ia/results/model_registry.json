@@ -1,0 +1,19 @@
+{
+  "updated_at": "2026-11-17T10:23:45+00:00",
+  "models": {
+    "Hibrido-2": {
+      "model": "Hibrido-2",
+      "source_dir": "checkpoints/Hibrido-2/full",
+      "best_model_dir": "production_model",
+      "production_model_dir": "production_model",
+      "langflow_export": "langflow_export",
+      "metrics": {
+        "f1_macro": 0.017706739938188817,
+        "critical_f1": 0.01933520576462208,
+        "external_f1_macro": 0.010833333333333334
+      },
+      "promoted_at": "2026-11-17T10:23:45+00:00"
+    }
+  },
+  "best_model": "Hibrido-2"
+}

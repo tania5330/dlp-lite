@@ -1,0 +1,126 @@
+{
+  "name": "DLP-lite · Pipeline principal",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "*/15 * * * *"
+            }
+          ]
+        }
+      },
+      "id": "cron",
+      "name": "Cron · dispatch",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [-800, 300]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT id, name, type, base_path FROM repositories WHERE is_active = true;"
+      },
+      "id": "pg",
+      "name": "PG · repos en ventana",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [-500, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(i => ({ json: i.json }));"
+      },
+      "id": "split",
+      "name": "Split · repos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-200, 300]
+    },
+    {
+      "parameters": {
+        "command": "=python3 /opt/dlp/scripts/ocr.py --dpi 200 --max-pages 30"
+      },
+      "id": "ocr",
+      "name": "Execute · Tesseract",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [100, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.DLP_API_URL }}/api/v1/internal/detect",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "text",
+              "value": "={{ $json.text }}"
+            }
+          ]
+        }
+      },
+      "id": "detect",
+      "name": "HTTP · detect",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [400, 300]
+    }
+  ],
+  "connections": {
+    "Cron · dispatch": {
+      "main": [
+        [
+          {
+            "node": "PG · repos en ventana",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PG · repos en ventana": {
+      "main": [
+        [
+          {
+            "node": "Split · repos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split · repos": {
+      "main": [
+        [
+          {
+            "node": "Execute · Tesseract",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute · Tesseract": {
+      "main": [
+        [
+          {
+            "node": "HTTP · detect",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    "dlp",
+    "s23"
+  ]
+}

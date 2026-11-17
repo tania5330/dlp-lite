@@ -1,0 +1,24 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "findings": "Hallazgos",
+    "files": "Archivos",
+    "remediation": "Remediación",
+    "reports": "Reportes",
+    "audit": "Auditoría",
+    "repositories": "Repositorios",
+    "organizations": "Organizaciones",
+    "featureFlags": "Feature flags",
+    "falsePositives": "Falsos positivos",
+    "users": "Usuarios",
+    "roles": "Roles"
+  },
+  "common": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "confirm": "Confirmar",
+    "loading": "Cargando…",
+    "empty": "Sin datos"
+  }
+}

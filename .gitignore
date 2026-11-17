@@ -1,0 +1,104 @@
+# =====================================================================
+#  Entornos virtuales Python (backend y motor_ia)
+# =====================================================================
+venv/
+.venv/
+env/
+ENV/
+**/venv/
+**/.venv/
+
+# =====================================================================
+#  Python bytecode y cachés
+# =====================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+
+# =====================================================================
+#  Node.js (dependencias y build del frontend)
+#  node_modules NO se sube: se regenera con `npm install` desde
+#  package-lock.json. package.json y package-lock.json SÍ se suben.
+# =====================================================================
+node_modules/
+**/node_modules/
+
+# Build de Vite / frontend
+frontend/dist/
+dist/
+build/
+*.tsbuildinfo
+
+# =====================================================================
+#  Variables de entorno y credenciales
+#  .env NO se sube (contiene secretos). Se sube .env.example.
+# =====================================================================
+.env
+.env.local
+.env.*.local
+.env.backup
+*.pem
+*.key
+secrets.json
+credentials.json
+
+# =====================================================================
+#  Pesos de modelos (archivos binarios muy grandes)
+#  NO se suben: se regeneran/descargan. Sí se suben config.json y
+#  tokenizer.json (texto) de production_model/.
+# =====================================================================
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.h5
+*.onnx
+*.ckpt
+
+# Checkpoints intermedios de entrenamiento (muy pesados)
+motor_ia/checkpoints/
+
+# =====================================================================
+#  Logs y temporales
+# =====================================================================
+*.log
+logs/
+*.tmp
+*.temp
+celerybeat-schedule
+celerybeat-schedule-*
+*.pid
+
+# =====================================================================
+#  Bases de datos locales (SQLite de Optuna)
+#  Son regenerables; se excluyen para no subir datos binarios.
+# =====================================================================
+motor_ia/optuna_studies/*.db
+
+# =====================================================================
+#  Figuras/gráficos generados (se regeneran desde los JSON de results/)
+# =====================================================================
+motor_ia/results/plots/
+motor_ia/results/curves/*.png
+motor_ia/results/confusion/*.png
+
+# =====================================================================
+#  IDE y editores
+# =====================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# =====================================================================
+#  Sistema operativo
+# =====================================================================
+Thumbs.db
+Desktop.ini
+.DS_Store
+ehthumbs.db

@@ -1,0 +1,1653 @@
+{
+  "updated_at": "2026-11-17T03:15:11+00:00",
+  "n_outer_folds": 5,
+  "n_inner_folds": 3,
+  "seed": 42,
+  "models": {
+    "OpenMed": {
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 300,
+          "n_val": 301,
+          "n_trials": 1,
+          "inner_f1_macro_mean": 0.0,
+          "f1_macro": 4.9689440993788814e-05,
+          "f1_micro": 0.00020933640360058616,
+          "precision_micro": 0.00010860121633362293,
+          "recall_micro": 0.002890173410404624,
+          "critical_f1": 0.0,
+          "token_f1_macro": 0.013256727596041445,
+          "per_type": {
+            "address": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1376,
+              "fn": 50
+            },
+            "bank_account": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 165,
+              "fn": 21
+            },
+            "credit_card": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 68,
+              "fn": 15
+            },
+            "date_of_birth": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 587,
+              "fn": 13
+            },
+            "driver_license": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 26,
+              "fn": 13
+            },
+            "email": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 147,
+              "fn": 26
+            },
+            "location": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1696,
+              "fn": 32
+            },
+            "national_id": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 84,
+              "fn": 16
+            },
+            "password": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 296,
+              "fn": 10
+            },
+            "person_name": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1413,
+              "fn": 79
+            },
+            "phone": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 442,
+              "fn": 25
+            },
+            "social_security": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 61,
+              "fn": 10
+            },
+            "tax_id": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 3,
+              "fn": 5
+            },
+            "username": {
+              "precision": 0.00035161744022503517,
+              "recall": 0.03225806451612903,
+              "f1": 0.0006956521739130434,
+              "tp": 1,
+              "fp": 2843,
+              "fn": 30
+            }
+          },
+          "best_params": {
+            "learning_rate": 4.436022619047799e-05,
+            "batch_size": 32,
+            "epochs": 1,
+            "warmup_ratio": 0.17435348719176416,
+            "weight_decay": 0.09091314579046256
+          },
+          "resolved_hf_id": "OpenMed/OpenMed-PII-Spanish-ModernMed-Base-149M-v1",
+          "seconds": 526.0,
+          "completed_at": "2026-11-15T22:27:43+00:00"
+        },
+        {
+          "fold": 1,
+          "n_train": 301,
+          "n_val": 300,
+          "n_trials": 1,
+          "inner_f1_macro_mean": 9.288500835965076e-05,
+          "f1_macro": 0.0,
+          "f1_micro": 0.0,
+          "precision_micro": 0.0,
+          "recall_micro": 0.0,
+          "critical_f1": 0.0,
+          "token_f1_macro": 0.003406394197676469,
+          "per_type": {
+            "address": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 841,
+              "fn": 44
+            },
+            "bank_account": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 385,
+              "fn": 14
+            },
+            "credit_card": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 82,
+              "fn": 10
+            },
+            "date_of_birth": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 321,
+              "fn": 16
+            },
+            "driver_license": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 74,
+              "fn": 11
+            },
+            "email": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 242,
+              "fn": 26
+            },
+            "location": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 2062,
+              "fn": 36
+            },
+            "national_id": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 192,
+              "fn": 12
+            },
+            "password": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 102,
+              "fn": 10
+            },
+            "person_name": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 885,
+              "fn": 79
+            },
+            "phone": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 638,
+              "fn": 25
+            },
+            "social_security": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 56,
+              "fn": 12
+            },
+            "tax_id": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 7,
+              "fn": 8
+            },
+            "username": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 3041,
+              "fn": 29
+            }
+          },
+          "best_params": {
+            "learning_rate": 2.4359138704312367e-05,
+            "batch_size": 16,
+            "epochs": 1,
+            "warmup_ratio": 0.06912650997763425,
+            "weight_decay": 0.043531656730824986
+          },
+          "resolved_hf_id": "OpenMed/OpenMed-PII-Spanish-ModernMed-Base-149M-v1",
+          "seconds": 294.5,
+          "completed_at": "2026-11-15T22:37:38+00:00"
+        }
+      ],
+      "summary": {
+        "n_outer_folds": 2,
+        "n_inner_folds": 2,
+        "f1_macro": {
+          "mean": 2.4844720496894407e-05,
+          "std": 3.513574068007689e-05,
+          "ci_lower": -0.0002908373847496818,
+          "ci_upper": 0.0003405268257434706,
+          "n": 2
+        },
+        "critical_f1": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 2
+        },
+        "completed_at": "2026-11-15T22:37:38+00:00"
+      }
+    },
+    "BETO": {
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 300,
+          "n_val": 301,
+          "n_trials": 1,
+          "inner_f1_macro_mean": 0.0012589604111702705,
+          "f1_macro": 0.0,
+          "f1_micro": 0.0,
+          "precision_micro": 0.0,
+          "recall_micro": 0.0,
+          "critical_f1": 0.0,
+          "token_f1_macro": 0.002317616755710926,
+          "per_type": {
+            "address": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 29,
+              "fn": 50
+            },
+            "bank_account": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 279,
+              "fn": 21
+            },
+            "credit_card": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 411,
+              "fn": 15
+            },
+            "date_of_birth": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 81,
+              "fn": 13
+            },
+            "driver_license": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 28,
+              "fn": 13
+            },
+            "email": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1325,
+              "fn": 26
+            },
+            "location": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 855,
+              "fn": 32
+            },
+            "national_id": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 133,
+              "fn": 16
+            },
+            "password": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 609,
+              "fn": 10
+            },
+            "person_name": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 89,
+              "fn": 79
+            },
+            "phone": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 979,
+              "fn": 25
+            },
+            "social_security": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 125,
+              "fn": 10
+            },
+            "tax_id": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 5
+            },
+            "username": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 522,
+              "fn": 31
+            }
+          },
+          "best_params": {
+            "learning_rate": 4.724404769990226e-05,
+            "batch_size": 16,
+            "epochs": 1,
+            "warmup_ratio": 0.022482427110739625,
+            "weight_decay": 0.06875266381107899
+          },
+          "resolved_hf_id": "dccuchile/bert-base-spanish-wwm-cased",
+          "seconds": 196.6,
+          "completed_at": "2026-11-15T22:56:38+00:00"
+        },
+        {
+          "fold": 1,
+          "n_train": 301,
+          "n_val": 300,
+          "n_trials": 1,
+          "inner_f1_macro_mean": 0.00045399515738498786,
+          "f1_macro": 0.0006238303181534624,
+          "f1_micro": 0.0006586530545035402,
+          "precision_micro": 0.00034837136387388956,
+          "recall_micro": 0.006024096385542169,
+          "critical_f1": 0.0,
+          "token_f1_macro": 0.0008295090747133937,
+          "per_type": {
+            "address": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 46,
+              "fn": 44
+            },
+            "bank_account": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 682,
+              "fn": 14
+            },
+            "credit_card": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 97,
+              "fn": 10
+            },
+            "date_of_birth": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 12,
+              "fn": 16
+            },
+            "driver_license": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 75,
+              "fn": 11
+            },
+            "email": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1126,
+              "fn": 26
+            },
+            "location": {
+              "precision": 0.004739336492890996,
+              "recall": 0.05555555555555555,
+              "f1": 0.008733624454148473,
+              "tp": 2,
+              "fp": 420,
+              "fn": 34
+            },
+            "national_id": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 228,
+              "fn": 12
+            },
+            "password": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 81,
+              "fn": 10
+            },
+            "person_name": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 145,
+              "fn": 79
+            },
+            "phone": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1237,
+              "fn": 25
+            },
+            "social_security": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 77,
+              "fn": 12
+            },
+            "tax_id": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 8
+            },
+            "username": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1513,
+              "fn": 29
+            }
+          },
+          "best_params": {
+            "learning_rate": 4.6118889117255116e-05,
+            "batch_size": 16,
+            "epochs": 1,
+            "warmup_ratio": 0.18412329279411152,
+            "weight_decay": 0.0021918950943380145
+          },
+          "resolved_hf_id": "dccuchile/bert-base-spanish-wwm-cased",
+          "seconds": 218.8,
+          "completed_at": "2026-11-15T23:04:10+00:00"
+        }
+      ],
+      "summary": {
+        "n_outer_folds": 2,
+        "n_inner_folds": 2,
+        "f1_macro": {
+          "mean": 0.0003119151590767312,
+          "std": 0.00044111464827607463,
+          "ci_lower": -0.0036513427124687135,
+          "ci_upper": 0.004275173030622176,
+          "n": 2
+        },
+        "critical_f1": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 2
+        },
+        "completed_at": "2026-11-15T23:04:10+00:00"
+      }
+    },
+    "BardsAI": {
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 300,
+          "n_val": 301,
+          "n_trials": 1,
+          "inner_f1_macro_mean": 8.637070305752289e-05,
+          "f1_macro": 0.0,
+          "f1_micro": 0.0,
+          "precision_micro": 0.0,
+          "recall_micro": 0.0,
+          "critical_f1": 0.0,
+          "token_f1_macro": 0.004267659758128832,
+          "per_type": {
+            "address": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1445,
+              "fn": 50
+            },
+            "bank_account": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1038,
+              "fn": 21
+            },
+            "credit_card": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 58,
+              "fn": 15
+            },
+            "date_of_birth": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1056,
+              "fn": 13
+            },
+            "driver_license": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 73,
+              "fn": 13
+            },
+            "email": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1049,
+              "fn": 26
+            },
+            "location": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 401,
+              "fn": 32
+            },
+            "national_id": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 845,
+              "fn": 16
+            },
+            "password": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 407,
+              "fn": 10
+            },
+            "person_name": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1627,
+              "fn": 79
+            },
+            "phone": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 943,
+              "fn": 25
+            },
+            "social_security": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 365,
+              "fn": 10
+            },
+            "tax_id": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 259,
+              "fn": 5
+            },
+            "username": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 383,
+              "fn": 31
+            }
+          },
+          "best_params": {
+            "learning_rate": 1.2467047376057387e-05,
+            "batch_size": 8,
+            "epochs": 1,
+            "warmup_ratio": 0.08304044725866817,
+            "weight_decay": 0.08646190125856408
+          },
+          "resolved_hf_id": "BardsAI/eu-pii-anonimization-multilang-v2",
+          "seconds": 600.6,
+          "completed_at": "2026-11-16T17:26:50+00:00"
+        },
+        {
+          "fold": 1,
+          "n_train": 301,
+          "n_val": 300,
+          "n_trials": 1,
+          "inner_f1_macro_mean": 0.0,
+          "f1_macro": 0.0003583562099366715,
+          "f1_micro": 0.0008008008008008008,
+          "precision_micro": 0.0004141644232760406,
+          "recall_micro": 0.012048192771084338,
+          "critical_f1": 0.0,
+          "token_f1_macro": 0.001993122871705826,
+          "per_type": {
+            "address": {
+              "precision": 0.0018915510718789407,
+              "recall": 0.06818181818181818,
+              "f1": 0.003680981595092025,
+              "tp": 3,
+              "fp": 1583,
+              "fn": 41
+            },
+            "bank_account": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 967,
+              "fn": 14
+            },
+            "credit_card": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 52,
+              "fn": 10
+            },
+            "date_of_birth": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 848,
+              "fn": 16
+            },
+            "driver_license": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 88,
+              "fn": 11
+            },
+            "email": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1300,
+              "fn": 26
+            },
+            "location": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 292,
+              "fn": 36
+            },
+            "national_id": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 882,
+              "fn": 12
+            },
+            "password": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 455,
+              "fn": 10
+            },
+            "person_name": {
+              "precision": 0.0007052186177715092,
+              "recall": 0.012658227848101266,
+              "f1": 0.001336005344021376,
+              "tp": 1,
+              "fp": 1417,
+              "fn": 78
+            },
+            "phone": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 789,
+              "fn": 25
+            },
+            "social_security": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 267,
+              "fn": 12
+            },
+            "tax_id": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 321,
+              "fn": 8
+            },
+            "username": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 393,
+              "fn": 29
+            }
+          },
+          "best_params": {
+            "learning_rate": 1.2703731978864357e-05,
+            "batch_size": 16,
+            "epochs": 1,
+            "warmup_ratio": 0.16798498043743762,
+            "weight_decay": 0.08813676722328237
+          },
+          "resolved_hf_id": "BardsAI/eu-pii-anonimization-multilang-v2",
+          "seconds": 821.7,
+          "completed_at": "2026-11-16T17:58:32+00:00"
+        }
+      ],
+      "summary": {
+        "n_outer_folds": 2,
+        "n_inner_folds": 2,
+        "f1_macro": {
+          "mean": 0.00017917810496833575,
+          "std": 0.00025339610612653044,
+          "ci_lower": -0.002097495580999138,
+          "ci_upper": 0.0024558517909358092,
+          "n": 2
+        },
+        "critical_f1": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 2
+        },
+        "completed_at": "2026-11-16T17:58:32+00:00"
+      }
+    },
+    "Hibrido-1": {
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 300,
+          "n_val": 301,
+          "n_trials": 1,
+          "inner_f1_macro_mean": 0.009976390449937655,
+          "f1_macro": 0.013027855975142891,
+          "f1_micro": 0.004178636719770175,
+          "precision_micro": 0.002154205188044161,
+          "recall_micro": 0.06936416184971098,
+          "critical_f1": 0.021216407355021217,
+          "token_f1_macro": null,
+          "per_type": {
+            "address": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1057,
+              "fn": 50
+            },
+            "bank_account": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 263,
+              "fn": 21
+            },
+            "company_id": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 13,
+              "fn": 0
+            },
+            "credit_card": {
+              "precision": 0.05128205128205128,
+              "recall": 0.5333333333333333,
+              "f1": 0.0935672514619883,
+              "tp": 8,
+              "fp": 148,
+              "fn": 7
+            },
+            "date_of_birth": {
+              "precision": 0.0007067137809187279,
+              "recall": 0.07692307692307693,
+              "f1": 0.0014005602240896359,
+              "tp": 1,
+              "fp": 1414,
+              "fn": 12
+            },
+            "driver_license": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 56,
+              "fn": 13
+            },
+            "email": {
+              "precision": 0.03139013452914798,
+              "recall": 0.2692307692307692,
+              "f1": 0.056224899598393586,
+              "tp": 7,
+              "fp": 216,
+              "fn": 19
+            },
+            "financial_document": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 4,
+              "fn": 0
+            },
+            "iban": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 14,
+              "fn": 0
+            },
+            "location": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 2061,
+              "fn": 32
+            },
+            "national_id": {
+              "precision": 0.04285714285714286,
+              "recall": 0.375,
+              "f1": 0.07692307692307691,
+              "tp": 6,
+              "fp": 134,
+              "fn": 10
+            },
+            "passport": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 8,
+              "fn": 0
+            },
+            "password": {
+              "precision": 0.0018450184501845018,
+              "recall": 0.1,
+              "f1": 0.003623188405797101,
+              "tp": 1,
+              "fp": 541,
+              "fn": 9
+            },
+            "person_name": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1308,
+              "fn": 79
+            },
+            "phone": {
+              "precision": 0.001430615164520744,
+              "recall": 0.04,
+              "f1": 0.0027624309392265192,
+              "tp": 1,
+              "fp": 698,
+              "fn": 24
+            },
+            "social_security": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 159,
+              "fn": 10
+            },
+            "tax_id": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 8,
+              "fn": 5
+            },
+            "username": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 3015,
+              "fn": 31
+            }
+          },
+          "best_params": {
+            "learning_rate": 3.265564738149689e-05,
+            "batch_size": 32,
+            "epochs": 1,
+            "warmup_ratio": 0.043732587495521114,
+            "weight_decay": 0.027781953661724756
+          },
+          "resolved_hf_id": "OpenMed/OpenMed-PII-Spanish-ModernMed-Base-149M-v1",
+          "seconds": 791.1,
+          "completed_at": "2026-11-16T18:57:47+00:00"
+        },
+        {
+          "fold": 1,
+          "n_train": 301,
+          "n_val": 300,
+          "n_trials": 1,
+          "inner_f1_macro_mean": 0.015269382761856035,
+          "f1_macro": 0.010396414720143942,
+          "f1_micro": 0.003234091125273471,
+          "precision_micro": 0.0016697770356546508,
+          "recall_micro": 0.05120481927710843,
+          "critical_f1": 0.01910360029390154,
+          "token_f1_macro": null,
+          "per_type": {
+            "address": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1254,
+              "fn": 44
+            },
+            "bank_account": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 252,
+              "fn": 14
+            },
+            "company_id": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 11,
+              "fn": 0
+            },
+            "credit_card": {
+              "precision": 0.05303030303030303,
+              "recall": 0.7,
+              "f1": 0.09859154929577466,
+              "tp": 7,
+              "fp": 125,
+              "fn": 3
+            },
+            "date_of_birth": {
+              "precision": 0.0055762081784386614,
+              "recall": 0.1875,
+              "f1": 0.010830324909747292,
+              "tp": 3,
+              "fp": 535,
+              "fn": 13
+            },
+            "driver_license": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 89,
+              "fn": 11
+            },
+            "email": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 199,
+              "fn": 26
+            },
+            "financial_document": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 3,
+              "fn": 0
+            },
+            "iban": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 25,
+              "fn": 0
+            },
+            "location": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 2803,
+              "fn": 36
+            },
+            "national_id": {
+              "precision": 0.041666666666666664,
+              "recall": 0.5,
+              "f1": 0.07692307692307693,
+              "tp": 6,
+              "fp": 138,
+              "fn": 6
+            },
+            "passport": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 12,
+              "fn": 0
+            },
+            "password": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 617,
+              "fn": 10
+            },
+            "person_name": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1071,
+              "fn": 79
+            },
+            "phone": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 480,
+              "fn": 25
+            },
+            "social_security": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 46,
+              "fn": 12
+            },
+            "tax_id": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 4,
+              "fn": 8
+            },
+            "username": {
+              "precision": 0.00039984006397441024,
+              "recall": 0.034482758620689655,
+              "f1": 0.000790513833992095,
+              "tp": 1,
+              "fp": 2500,
+              "fn": 28
+            }
+          },
+          "best_params": {
+            "learning_rate": 2.7881466522116907e-05,
+            "batch_size": 8,
+            "epochs": 1,
+            "warmup_ratio": 0.1648113304021982,
+            "weight_decay": 0.08571001166083156
+          },
+          "resolved_hf_id": "OpenMed/OpenMed-PII-Spanish-ModernMed-Base-149M-v1",
+          "seconds": 370.0,
+          "completed_at": "2026-11-16T19:24:13+00:00"
+        }
+      ],
+      "summary": {
+        "n_outer_folds": 2,
+        "n_inner_folds": 2,
+        "f1_macro": {
+          "mean": 0.011712135347643416,
+          "std": 0.0018607099557037957,
+          "ci_lower": -0.005005680320973146,
+          "ci_upper": 0.028429951016259978,
+          "n": 2
+        },
+        "critical_f1": {
+          "mean": 0.020160003824461377,
+          "std": 0.0014939802002565438,
+          "ci_lower": 0.006737124281150291,
+          "ci_upper": 0.03358288336777246,
+          "n": 2
+        },
+        "completed_at": "2026-11-16T19:24:13+00:00"
+      }
+    },
+    "Hibrido-2": {
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 300,
+          "n_val": 301,
+          "n_trials": 1,
+          "inner_f1_macro_mean": 0.031930686415157485,
+          "f1_macro": 0.010188914995781725,
+          "f1_micro": 0.018209408194233688,
+          "precision_micro": 0.009487896849531687,
+          "recall_micro": 0.2254335260115607,
+          "critical_f1": 0.013580805794477136,
+          "token_f1_macro": null,
+          "per_type": {
+            "address": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 435,
+              "fn": 50
+            },
+            "bank_account": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 153,
+              "fn": 21
+            },
+            "company_id": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 13,
+              "fn": 0
+            },
+            "credit_card": {
+              "precision": 0.015503875968992248,
+              "recall": 0.5333333333333333,
+              "f1": 0.03013182674199623,
+              "tp": 8,
+              "fp": 508,
+              "fn": 7
+            },
+            "date_of_birth": {
+              "precision": 0.008620689655172414,
+              "recall": 0.07692307692307693,
+              "f1": 0.015503875968992248,
+              "tp": 1,
+              "fp": 115,
+              "fn": 12
+            },
+            "driver_license": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 71,
+              "fn": 13
+            },
+            "email": {
+              "precision": 0.01819454163750875,
+              "recall": 1.0,
+              "f1": 0.03573883161512028,
+              "tp": 26,
+              "fp": 1403,
+              "fn": 0
+            },
+            "financial_document": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 4,
+              "fn": 0
+            },
+            "iban": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 14,
+              "fn": 0
+            },
+            "location": {
+              "precision": 0.015509103169251517,
+              "recall": 0.71875,
+              "f1": 0.030363036303630363,
+              "tp": 23,
+              "fp": 1460,
+              "fn": 9
+            },
+            "misc": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 470,
+              "fn": 0
+            },
+            "national_id": {
+              "precision": 0.017964071856287425,
+              "recall": 0.375,
+              "f1": 0.03428571428571429,
+              "tp": 6,
+              "fp": 328,
+              "fn": 10
+            },
+            "organization": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 125,
+              "fn": 0
+            },
+            "passport": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 8,
+              "fn": 0
+            },
+            "password": {
+              "precision": 0.0016339869281045752,
+              "recall": 0.1,
+              "f1": 0.0032154340836012866,
+              "tp": 1,
+              "fp": 611,
+              "fn": 9
+            },
+            "person_name": {
+              "precision": 0.03225806451612903,
+              "recall": 0.1518987341772152,
+              "f1": 0.05321507760532151,
+              "tp": 12,
+              "fp": 360,
+              "fn": 67
+            },
+            "phone": {
+              "precision": 0.0006734006734006734,
+              "recall": 0.04,
+              "f1": 0.0013245033112582781,
+              "tp": 1,
+              "fp": 1484,
+              "fn": 24
+            },
+            "social_security": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 416,
+              "fn": 10
+            },
+            "tax_id": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 17,
+              "fn": 5
+            },
+            "username": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 148,
+              "fn": 31
+            }
+          },
+          "best_params": {
+            "learning_rate": 1.4269802523882411e-05,
+            "batch_size": 8,
+            "epochs": 1,
+            "warmup_ratio": 0.1292175771231388,
+            "weight_decay": 0.09560381266197633
+          },
+          "resolved_hf_id": "dccuchile/bert-base-spanish-wwm-cased",
+          "seconds": 306.3,
+          "completed_at": "2026-11-17T02:47:45+00:00"
+        },
+        {
+          "fold": 1,
+          "n_train": 301,
+          "n_val": 300,
+          "n_trials": 1,
+          "inner_f1_macro_mean": 0.016450131437957996,
+          "f1_macro": 0.025224564880595914,
+          "f1_micro": 0.025812329183115698,
+          "precision_micro": 0.013591301566997121,
+          "recall_micro": 0.2560240963855422,
+          "critical_f1": 0.025089605734767022,
+          "token_f1_macro": null,
+          "per_type": {
+            "address": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 85,
+              "fn": 44
+            },
+            "bank_account": {
+              "precision": 0.0021598272138228943,
+              "recall": 0.07142857142857142,
+              "f1": 0.0041928721174004195,
+              "tp": 1,
+              "fp": 462,
+              "fn": 13
+            },
+            "company_id": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 11,
+              "fn": 0
+            },
+            "credit_card": {
+              "precision": 0.04516129032258064,
+              "recall": 0.7,
+              "f1": 0.08484848484848484,
+              "tp": 7,
+              "fp": 148,
+              "fn": 3
+            },
+            "date_of_birth": {
+              "precision": 0.12,
+              "recall": 0.1875,
+              "f1": 0.14634146341463414,
+              "tp": 3,
+              "fp": 22,
+              "fn": 13
+            },
+            "driver_license": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 114,
+              "fn": 11
+            },
+            "email": {
+              "precision": 0.0248565965583174,
+              "recall": 0.5,
+              "f1": 0.04735883424408015,
+              "tp": 13,
+              "fp": 510,
+              "fn": 13
+            },
+            "financial_document": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 3,
+              "fn": 0
+            },
+            "iban": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 25,
+              "fn": 0
+            },
+            "location": {
+              "precision": 0.030245746691871456,
+              "recall": 0.8888888888888888,
+              "f1": 0.05850091407678245,
+              "tp": 32,
+              "fp": 1026,
+              "fn": 4
+            },
+            "misc": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 427,
+              "fn": 0
+            },
+            "national_id": {
+              "precision": 0.04838709677419355,
+              "recall": 0.5,
+              "f1": 0.08823529411764706,
+              "tp": 6,
+              "fp": 118,
+              "fn": 6
+            },
+            "organization": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 138,
+              "fn": 0
+            },
+            "passport": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 12,
+              "fn": 0
+            },
+            "password": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 160,
+              "fn": 10
+            },
+            "person_name": {
+              "precision": 0.04121475054229935,
+              "recall": 0.24050632911392406,
+              "f1": 0.07037037037037037,
+              "tp": 19,
+              "fp": 442,
+              "fn": 60
+            },
+            "phone": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 753,
+              "fn": 25
+            },
+            "social_security": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 23,
+              "fn": 12
+            },
+            "tax_id": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 8
+            },
+            "username": {
+              "precision": 0.0023612750885478157,
+              "recall": 0.13793103448275862,
+              "f1": 0.0046430644225188625,
+              "tp": 4,
+              "fp": 1690,
+              "fn": 25
+            }
+          },
+          "best_params": {
+            "learning_rate": 4.28949363325017e-05,
+            "batch_size": 8,
+            "epochs": 1,
+            "warmup_ratio": 0.02988901276765952,
+            "weight_decay": 0.06164605147034224
+          },
+          "resolved_hf_id": "dccuchile/bert-base-spanish-wwm-cased",
+          "seconds": 1024.5,
+          "completed_at": "2026-11-17T03:15:10+00:00"
+        }
+      ],
+      "summary": {
+        "n_outer_folds": 2,
+        "n_inner_folds": 2,
+        "f1_macro": {
+          "mean": 0.017706739938188817,
+          "std": 0.010631809993098845,
+          "ci_lower": -0.07781628295075645,
+          "ci_upper": 0.11322976282713408,
+          "n": 2
+        },
+        "critical_f1": {
+          "mean": 0.01933520576462208,
+          "std": 0.008137950481098312,
+          "ci_lower": -0.05378137838987711,
+          "ci_upper": 0.09245178991912127,
+          "n": 2
+        },
+        "completed_at": "2026-11-17T03:15:11+00:00"
+      }
+    }
+  }
+}

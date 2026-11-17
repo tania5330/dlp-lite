@@ -1,0 +1,91 @@
+{
+  "updated_at": "2026-11-17T10:23:44+00:00",
+  "rows": [
+    {
+      "model": "Hibrido-2",
+      "subtask": "E",
+      "kind": "hybrid",
+      "f1_macro": 0.017706739938188817,
+      "f1_macro_std": 0.010631809993098845,
+      "f1_macro_ci": [
+        -0.07781628295075645,
+        0.11322976282713408
+      ],
+      "f1_micro": null,
+      "critical_f1": 0.01933520576462208,
+      "external_f1_macro": 0.010833333333333334,
+      "test_f1_macro": 0.02152404488668456,
+      "status": "completed",
+      "rank": 1
+    },
+    {
+      "model": "Hibrido-1",
+      "subtask": "D",
+      "kind": "hybrid",
+      "f1_macro": 0.011712135347643416,
+      "f1_macro_std": 0.0018607099557037957,
+      "f1_macro_ci": [
+        -0.005005680320973146,
+        0.028429951016259978
+      ],
+      "f1_micro": null,
+      "critical_f1": 0.020160003824461377,
+      "external_f1_macro": 0.0,
+      "test_f1_macro": 0.023172793401870347,
+      "status": "completed",
+      "rank": 2
+    },
+    {
+      "model": "BETO",
+      "subtask": "B",
+      "kind": "token_classification",
+      "f1_macro": 0.0003119151590767312,
+      "f1_macro_std": 0.00044111464827607463,
+      "f1_macro_ci": [
+        -0.0036513427124687135,
+        0.004275173030622176
+      ],
+      "f1_micro": null,
+      "critical_f1": 0.0,
+      "external_f1_macro": 0.0015232292460015233,
+      "test_f1_macro": 0.0011140575995582506,
+      "status": "completed",
+      "rank": 3
+    },
+    {
+      "model": "BardsAI",
+      "subtask": "C",
+      "kind": "token_classification",
+      "f1_macro": 0.00017917810496833575,
+      "f1_macro_std": 0.00025339610612653044,
+      "f1_macro_ci": [
+        -0.002097495580999138,
+        0.0024558517909358092
+      ],
+      "f1_micro": null,
+      "critical_f1": 0.0,
+      "external_f1_macro": 0.0,
+      "test_f1_macro": 0.00012759066236442827,
+      "status": "completed",
+      "rank": 4
+    },
+    {
+      "model": "OpenMed",
+      "subtask": "A",
+      "kind": "token_classification",
+      "f1_macro": 2.4844720496894407e-05,
+      "f1_macro_std": 3.513574068007689e-05,
+      "f1_macro_ci": [
+        -0.0002908373847496818,
+        0.0003405268257434706
+      ],
+      "f1_micro": null,
+      "critical_f1": 0.0,
+      "external_f1_macro": 0.0,
+      "test_f1_macro": 2.5615417159043787e-05,
+      "status": "completed",
+      "rank": 5
+    }
+  ],
+  "best_model": "Hibrido-2"
+}

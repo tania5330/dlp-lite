@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-11-17T10:50:34+00:00",
+  "models": [
+    {
+      "nombre": "OpenMed",
+      "f1": 2.4844720496894407e-05,
+      "precision": 3.498460677301987e-05,
+      "recall": 0.0010419767788032153,
+      "estado": "completed",
+      "f1_externo": 0.0
+    },
+    {
+      "nombre": "BETO",
+      "f1": 0.0003119151590767312,
+      "precision": 0.0010998002762698294,
+      "recall": 0.01860672819291456,
+      "estado": "completed",
+      "f1_externo": 0.0015232292460015233
+    },
+    {
+      "nombre": "BardsAI",
+      "f1": 0.00017917810496833575,
+      "precision": 0.00010845281218141987,
+      "recall": 0.002977076510866329,
+      "estado": "completed",
+      "f1_externo": 0.0
+    },
+    {
+      "nombre": "Hibrido-1",
+      "f1": 0.011712135347643416,
+      "precision": 0.001720219914477703,
+      "recall": 0.052396546591247393,
+      "estado": "completed",
+      "f1_externo": 0.0
+    },
+    {
+      "nombre": "Hibrido-2",
+      "f1": 0.017706739938188817,
+      "precision": 0.01435089785104504,
+      "recall": 0.2902649598094671,
+      "estado": "completed",
+      "f1_externo": 0.010833333333333334
+    }
+  ]
+}

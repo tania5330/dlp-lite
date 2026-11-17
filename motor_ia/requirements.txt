@@ -1,0 +1,20 @@
+# Motor de IA de DLP-lite — dependencias mínimas
+# Interfaz:      Streamlit (8501)
+# API interno:   FastAPI + Uvicorn (8502)
+# Integración:   httpx (n8n, LangFlow, DLP-lite)
+# Datos/EDA:     pandas, plotly
+# ML:            transformers, torch, datasets, scikit-learn
+# Tuning/otras:  optuna, shap
+
+streamlit>=1.36.0
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.1
+httpx>=0.27.0
+pandas>=2.2.2
+plotly>=5.22.0
+transformers>=4.42.0
+torch>=2.3.0
+datasets>=2.20.0
+scikit-learn>=1.5.0
+optuna>=3.6.0
+shap>=0.45.0

@@ -1,0 +1,67 @@
+{
+  "name": "DLP-lite · Reportes asíncronos",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "reports/generate",
+        "responseMode": "lastNode"
+      },
+      "id": "webhook",
+      "name": "Webhook · generate report",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-600, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: $json.body }];"
+      },
+      "id": "parse",
+      "name": "Code · parse",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-300, 300]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE reports SET status = 'processing', started_at = NOW() WHERE id = '{{ $json.report_id }}';"
+      },
+      "id": "pg",
+      "name": "PG · mark processing",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [0, 300]
+    }
+  ],
+  "connections": {
+    "Webhook · generate report": {
+      "main": [
+        [
+          {
+            "node": "Code · parse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code · parse": {
+      "main": [
+        [
+          {
+            "node": "PG · mark processing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "tags": [
+    "dlp",
+    "s23",
+    "reports"
+  ]
+}

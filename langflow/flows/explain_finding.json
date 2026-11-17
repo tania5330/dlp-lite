@@ -1,0 +1,60 @@
+{
+  "id": "explain_finding",
+  "name": "DLP-lite · Explicar hallazgo",
+  "data": {
+    "nodes": [
+      {
+        "id": "ChatInput-1",
+        "type": "ChatInput",
+        "position": { "x": 0, "y": 0 },
+        "data": {
+          "id": "ChatInput-1",
+          "type": "ChatInput",
+          "node": { "display_name": "Input" }
+        }
+      },
+      {
+        "id": "Prompt-Explain",
+        "type": "Prompt",
+        "position": { "x": 260, "y": 0 },
+        "data": {
+          "id": "Prompt-Explain",
+          "type": "Prompt",
+          "node": {
+            "display_name": "Prompt",
+            "template": "Explica el riesgo y recomienda remediación.\n\n{text}"
+          }
+        }
+      },
+      {
+        "id": "LLM-Explain",
+        "type": "OpenAIModel",
+        "position": { "x": 520, "y": 0 },
+        "data": {
+          "id": "LLM-Explain",
+          "type": "OpenAIModel",
+          "node": {
+            "display_name": "LLM",
+            "model_name": "gpt-4o-mini",
+            "temperature": 0.2
+          }
+        }
+      },
+      {
+        "id": "ChatOutput-1",
+        "type": "ChatOutput",
+        "position": { "x": 780, "y": 0 },
+        "data": {
+          "id": "ChatOutput-1",
+          "type": "ChatOutput",
+          "node": { "display_name": "Output" }
+        }
+      }
+    ],
+    "edges": [
+      { "source": "ChatInput-1", "target": "Prompt-Explain" },
+      { "source": "Prompt-Explain", "target": "LLM-Explain" },
+      { "source": "LLM-Explain", "target": "ChatOutput-1" }
+    ]
+  }
+}

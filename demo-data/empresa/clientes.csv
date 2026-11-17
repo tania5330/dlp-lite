@@ -1,0 +1,4 @@
+nombre,dni,email,telefono,direccion,fecha_nacimiento,iban
+Ana Torres,12345678Z,ana.torres@example.com,+34612345678,Calle Mayor 45, 28013 Madrid,fecha de nacimiento: 14/03/1985,ES9121000418450200051332
+Luis Gómez,X1234567L,luis.gomez@example.com,699887766,Avenida de la Constitución 12, 41004 Sevilla,fecha de nacimiento: 02/11/1979,ES9121000418450200051332
+Marta Ruiz,87654321X,marta.ruiz@example.com,611223344,Paseo del Prado 8, 28014 Madrid,fecha de nacimiento: 30/06/1990,ES9121000418450200051332

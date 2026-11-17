@@ -1,0 +1,664 @@
+{
+  "updated_at": "2026-11-17T10:23:44+00:00",
+  "dataset": "piimb/mapa-eur-lex-pii",
+  "language": "es",
+  "disclaimer": "mapa-eur-lex-pii es texto legal real con proyección por LLM. Solo se usa como conjunto de test externo (nunca para entrenamiento ni hiperparámetros). No incluye DNI, NIE, IBAN español, contraseñas ni claves API, por lo que esos tipos no son evaluables.",
+  "models": {
+    "OpenMed": {
+      "model": "OpenMed",
+      "metrics": {
+        "f1_macro": 0.0,
+        "f1_micro": 0.0,
+        "precision_micro": 0.0,
+        "recall_micro": 0.0,
+        "critical_f1": 0.0,
+        "n_documents": 2,
+        "per_type": {
+          "address": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 37,
+            "fn": 0
+          },
+          "bank_account": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "date_of_birth": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 41,
+            "fn": 86
+          },
+          "email": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "location": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 68,
+            "fn": 0
+          },
+          "password": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "person_name": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 47,
+            "fn": 57
+          },
+          "username": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 125,
+            "fn": 0
+          }
+        },
+        "token_f1_macro": 0.0,
+        "token_f1_micro": 0.0,
+        "token_backend": "seqeval"
+      },
+      "evaluable_types": [
+        "date_of_birth",
+        "person_name"
+      ],
+      "non_evaluable_types": [
+        "age",
+        "education_level",
+        "nationality",
+        "occupation",
+        "organization",
+        "race_ethnicity",
+        "title",
+        "unique_id",
+        "url"
+      ],
+      "absent_types_not_in_dataset": [
+        "national_id",
+        "iban",
+        "credit_card",
+        "password",
+        "api_key",
+        "bank_account",
+        "social_security"
+      ]
+    },
+    "BETO": {
+      "model": "BETO",
+      "metrics": {
+        "f1_macro": 0.0015232292460015233,
+        "f1_micro": 0.004282655246252677,
+        "precision_micro": 0.0030864197530864196,
+        "recall_micro": 0.006993006993006993,
+        "critical_f1": 0.0,
+        "n_documents": 2,
+        "per_type": {
+          "address": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 27,
+            "fn": 0
+          },
+          "bank_account": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 10,
+            "fn": 0
+          },
+          "credit_card": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 7,
+            "fn": 0
+          },
+          "date_of_birth": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 24,
+            "fn": 86
+          },
+          "driver_license": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "email": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 16,
+            "fn": 0
+          },
+          "location": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 78,
+            "fn": 0
+          },
+          "national_id": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 6,
+            "fn": 0
+          },
+          "password": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 24,
+            "fn": 0
+          },
+          "person_name": {
+            "precision": 0.022727272727272728,
+            "recall": 0.017543859649122806,
+            "f1": 0.019801980198019802,
+            "tp": 1,
+            "fp": 43,
+            "fn": 56
+          },
+          "phone": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 18,
+            "fn": 0
+          },
+          "social_security": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 3,
+            "fn": 0
+          },
+          "username": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 66,
+            "fn": 0
+          }
+        },
+        "token_f1_macro": 0.0,
+        "token_f1_micro": 0.0,
+        "token_backend": "seqeval"
+      },
+      "evaluable_types": [
+        "date_of_birth",
+        "person_name"
+      ],
+      "non_evaluable_types": [
+        "age",
+        "education_level",
+        "nationality",
+        "occupation",
+        "organization",
+        "race_ethnicity",
+        "title",
+        "unique_id",
+        "url"
+      ],
+      "absent_types_not_in_dataset": [
+        "national_id",
+        "iban",
+        "credit_card",
+        "password",
+        "api_key",
+        "bank_account",
+        "social_security"
+      ]
+    },
+    "BardsAI": {
+      "model": "BardsAI",
+      "metrics": {
+        "f1_macro": 0.0,
+        "f1_micro": 0.0,
+        "precision_micro": 0.0,
+        "recall_micro": 0.0,
+        "critical_f1": 0.0,
+        "n_documents": 2,
+        "per_type": {
+          "address": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 33,
+            "fn": 0
+          },
+          "bank_account": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 7,
+            "fn": 0
+          },
+          "date_of_birth": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 51,
+            "fn": 86
+          },
+          "driver_license": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "email": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 38,
+            "fn": 0
+          },
+          "location": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 16,
+            "fn": 0
+          },
+          "national_id": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 22,
+            "fn": 0
+          },
+          "password": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 10,
+            "fn": 0
+          },
+          "person_name": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 171,
+            "fn": 57
+          },
+          "phone": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 18,
+            "fn": 0
+          },
+          "social_security": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 15,
+            "fn": 0
+          },
+          "tax_id": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 7,
+            "fn": 0
+          },
+          "username": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 12,
+            "fn": 0
+          }
+        },
+        "token_f1_macro": 0.0,
+        "token_f1_micro": 0.0,
+        "token_backend": "seqeval"
+      },
+      "evaluable_types": [
+        "date_of_birth",
+        "person_name"
+      ],
+      "non_evaluable_types": [
+        "age",
+        "education_level",
+        "nationality",
+        "occupation",
+        "organization",
+        "race_ethnicity",
+        "title",
+        "unique_id",
+        "url"
+      ],
+      "absent_types_not_in_dataset": [
+        "national_id",
+        "iban",
+        "credit_card",
+        "password",
+        "api_key",
+        "bank_account",
+        "social_security"
+      ]
+    },
+    "Hibrido-1": {
+      "model": "Hibrido-1",
+      "metrics": {
+        "f1_macro": 0.0,
+        "f1_micro": 0.0,
+        "precision_micro": 0.0,
+        "recall_micro": 0.0,
+        "critical_f1": 0.0,
+        "n_documents": 2,
+        "per_type": {
+          "address": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 26,
+            "fn": 0
+          },
+          "date_of_birth": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 23,
+            "fn": 86
+          },
+          "email": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "location": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 61,
+            "fn": 0
+          },
+          "password": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 11,
+            "fn": 0
+          },
+          "person_name": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 48,
+            "fn": 57
+          },
+          "phone": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "username": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 157,
+            "fn": 0
+          }
+        },
+        "token_f1_macro": null,
+        "token_f1_micro": null,
+        "token_backend": null
+      },
+      "evaluable_types": [
+        "date_of_birth",
+        "person_name"
+      ],
+      "non_evaluable_types": [
+        "age",
+        "education_level",
+        "nationality",
+        "occupation",
+        "organization",
+        "race_ethnicity",
+        "title",
+        "unique_id",
+        "url"
+      ],
+      "absent_types_not_in_dataset": [
+        "national_id",
+        "iban",
+        "credit_card",
+        "password",
+        "api_key",
+        "bank_account",
+        "social_security"
+      ]
+    },
+    "Hibrido-2": {
+      "model": "Hibrido-2",
+      "metrics": {
+        "f1_macro": 0.010833333333333334,
+        "f1_micro": 0.015339233038348084,
+        "precision_micro": 0.008376288659793814,
+        "recall_micro": 0.09090909090909091,
+        "critical_f1": 0.0,
+        "n_documents": 2,
+        "per_type": {
+          "address": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 33,
+            "fn": 0
+          },
+          "bank_account": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 48,
+            "fn": 0
+          },
+          "credit_card": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 37,
+            "fn": 0
+          },
+          "date_of_birth": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 23,
+            "fn": 86
+          },
+          "driver_license": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "email": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 47,
+            "fn": 0
+          },
+          "location": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 358,
+            "fn": 0
+          },
+          "misc": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 445,
+            "fn": 0
+          },
+          "national_id": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "organization": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 372,
+            "fn": 0
+          },
+          "password": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 24,
+            "fn": 0
+          },
+          "person_name": {
+            "precision": 0.1262135922330097,
+            "recall": 0.22807017543859648,
+            "f1": 0.1625,
+            "tp": 13,
+            "fp": 90,
+            "fn": 44
+          },
+          "phone": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 33,
+            "fn": 0
+          },
+          "social_security": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 9,
+            "fn": 0
+          },
+          "username": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 13,
+            "fn": 0
+          }
+        },
+        "token_f1_macro": null,
+        "token_f1_micro": null,
+        "token_backend": null
+      },
+      "evaluable_types": [
+        "date_of_birth",
+        "person_name"
+      ],
+      "non_evaluable_types": [
+        "age",
+        "education_level",
+        "nationality",
+        "occupation",
+        "organization",
+        "race_ethnicity",
+        "title",
+        "unique_id",
+        "url"
+      ],
+      "absent_types_not_in_dataset": [
+        "national_id",
+        "iban",
+        "credit_card",
+        "password",
+        "api_key",
+        "bank_account",
+        "social_security"
+      ]
+    }
+  }
+}

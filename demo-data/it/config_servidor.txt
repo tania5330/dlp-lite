@@ -1,0 +1,9 @@
+# Configuracion de produccion
+password: SuperSecret123!
+AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
+GITHUB_TOKEN=ghp_1234567890abcdefghijklmnopqrstuvwxyz12
+GOOGLE_API_KEY=AIzaSyA1234567890abcdefghijklmnopqrstuv
+db_url = postgresql://admin:P@ssw0rd@db.internal:5432/clientes
+-----BEGIN RSA PRIVATE KEY-----
+MIIEowIBAAKCAQEA1234567890abcdefghijklmnopqrstuvwxyz
+-----END RSA PRIVATE KEY-----
