@@ -1,0 +1,161 @@
+# =============================================================================
+#  Render Blueprint — DLP-lite
+#  Plataforma: https://render.com  ·  Formato: render.yaml (Infrastructure as Code)
+#
+#  Despliega:
+#    - PostgreSQL gestionado (dlp-postgres)     [la extensión pgvector se
+#      habilita automáticamente si está disponible; la migración lo verifica]
+#    - Redis gestionado (dlp-redis)             [requisito de Celery]
+#    - Backend FastAPI (dlp-backend)            [Docker]
+#    - Worker Celery (dlp-worker)               [misma imagen que el backend]
+#    - Motor de IA / Streamlit (dlp-motor-ia)   [Docker]
+#
+#  Cómo usarlo:
+#    1. Sube el repositorio a GitHub.
+#    2. Render → New → Blueprint → selecciona el repo (root = raíz de dlp-lite).
+#    3. Completa las variables marcadas con `sync: false` en el panel de Render.
+#    4. Tras el primer deploy, ejecuta las migraciones con el comando del panel
+#       (ver DEPLOYMENT.md) o con el Job `dlp-migrate`.
+# =============================================================================
+
+databases:
+  - name: dlp-postgres
+    databaseName: dlp
+    user: dlp_app
+    plan: free
+    postgresMajorVersion: "16"
+
+services:
+  # ------------------------------------------------------------------ Redis
+  - type: redis
+    name: dlp-redis
+    plan: free
+    region: oregon
+    ipAllowList: []          # vacío = solo accesible desde servicios internos de Render
+    maxmemoryPolicy: noeviction
+
+  # ----------------------------------------------------------- Backend API
+  - type: web
+    name: dlp-backend
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/v1/health/ready
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: POSTGRES_HOST
+        fromDatabase: { name: dlp-postgres, property: host }
+      - key: POSTGRES_PORT
+        fromDatabase: { name: dlp-postgres, property: port }
+      - key: POSTGRES_DB
+        fromDatabase: { name: dlp-postgres, property: database }
+      - key: POSTGRES_USER
+        fromDatabase: { name: dlp-postgres, property: user }
+      - key: POSTGRES_PASSWORD
+        fromDatabase: { name: dlp-postgres, property: password }
+      - key: REDIS_URL
+        fromService: { type: redis, name: dlp-redis, property: connectionString }
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: DLP_INTERNAL_TOKEN
+        generateValue: true
+      # --- Valores a completar manualmente en el panel de Render ---
+      - key: DLP_DOMAIN
+        sync: false
+      # Origen del frontend en Vercel (p. ej. https://dlp-lite.vercel.app). Habilita CORS.
+      - key: DLP_ORIGIN
+        sync: false
+      - key: DLP_ADMIN_EMAIL
+        sync: false
+      - key: DLP_ADMIN_PASSWORD
+        sync: false
+      # Chatbot y transcripción de voz (Google AI Studio).
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      # Integraciones (sustituir por las URLs reales cuando existan).
+      - key: LANGFLOW_URL
+        sync: false
+      - key: N8N_URL
+        sync: false
+      - key: N8N_ENABLED
+        value: "false"
+
+  # ------------------------------------------------------ Worker Celery
+  - type: worker
+    name: dlp-worker
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    dockerCommand: celery -A app.workers.celery_app:celery_app worker --pool=solo --loglevel=info -Q default,scan,extract,detect,remediate,reports,dlq
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: POSTGRES_HOST
+        fromDatabase: { name: dlp-postgres, property: host }
+      - key: POSTGRES_PORT
+        fromDatabase: { name: dlp-postgres, property: port }
+      - key: POSTGRES_DB
+        fromDatabase: { name: dlp-postgres, property: database }
+      - key: POSTGRES_USER
+        fromDatabase: { name: dlp-postgres, property: user }
+      - key: POSTGRES_PASSWORD
+        fromDatabase: { name: dlp-postgres, property: password }
+      - key: REDIS_URL
+        fromService: { type: redis, name: dlp-redis, property: connectionString }
+      # NOTA: el worker necesita los MISMOS secretos que el backend. Render no
+      # permite referenciar secretos entre servicios; copia aquí los valores de
+      # JWT_SECRET / JWT_REFRESH_SECRET / DLP_INTERNAL_TOKEN que generó el backend
+      # (o defínelos como un Environment Group compartido desde el panel).
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_REFRESH_SECRET
+        sync: false
+      - key: DLP_INTERNAL_TOKEN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+
+  # --------------------------------------------------- Motor de IA (Streamlit)
+  - type: web
+    name: dlp-motor-ia
+    runtime: docker
+    # Plan `free`: NO se necesita disco persistente. Los pesos del modelo se
+    # versionan con Git LFS (.gitattributes) y se hornean en la imagen; las figuras
+    # PNG y el reporte se regeneran en el build (populate_streamlit.py). Todo el
+    # contenido por defecto vive en la imagen. Si torch+BERT provoca OOM en 512 MB,
+    # subir a Starter (más RAM); el disco sigue sin ser necesario.
+    plan: free
+    region: oregon
+    dockerfilePath: ./motor_ia/Dockerfile
+    dockerContext: ./motor_ia
+    healthCheckPath: /_stcore/health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "8501"
+      # URL pública del backend (p. ej. https://dlp-backend.onrender.com).
+      # Alternativa interna (sin salir a internet): http://<hostport-interno> desde
+      # la pestaña Internal del servicio en el panel de Render.
+      - key: DLP_BACKEND_URL
+        sync: false
+      # Debe coincidir con DLP_INTERNAL_TOKEN del backend.
+      - key: INTERNAL_TOKEN
+        sync: false
+      - key: ACTIVE_MODEL
+        value: OpenMed
+      - key: N8N_WEBHOOK_BASE
+        sync: false
+      - key: LANGFLOW_URL
+        sync: false

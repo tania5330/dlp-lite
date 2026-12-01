@@ -59,6 +59,11 @@ credentials.json
 *.onnx
 *.ckpt
 
+# Excepción: los pesos de PRODUCCIÓN sí se versionan, vía Git LFS (ver
+# .gitattributes), para hornearlos en la imagen Docker del motor IA sin disco
+# persistente. El resto de *.safetensors (checkpoints, best_model) sigue ignorado.
+!motor_ia/production_model/model.safetensors
+
 # Checkpoints intermedios de entrenamiento (muy pesados)
 motor_ia/checkpoints/
 
