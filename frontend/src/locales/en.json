@@ -1,0 +1,386 @@
+{
+  "app": {
+    "name": "DLP-Lite"
+  },
+  "nav": {
+    "sectionMonitoring": "Monitoring",
+    "sectionAdmin": "Administration",
+    "dashboard": "Dashboard",
+    "findings": "DLP Findings",
+    "files": "Monitored Files",
+    "remediation": "Remediation & Quarantine",
+    "reports": "Executive Reports",
+    "audit": "Cryptographic Audit",
+    "repositories": "Repositories",
+    "users": "Users & Roles"
+  },
+  "sidebar": {
+    "engineActive": "DLP Engine Active",
+    "engineSubtitle": "PostgreSQL 18 · Local"
+  },
+  "header": {
+    "noOrg": "No organization",
+    "logout": "Sign out",
+    "darkMode": "Dark mode",
+    "lightMode": "Light mode",
+    "language": "Language",
+    "spanish": "Spanish",
+    "english": "English"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "clear": "Clear",
+    "search": "Search",
+    "loading": "Loading…",
+    "all": "All",
+    "allF": "All",
+    "severity": "Severity",
+    "status": "Status",
+    "category": "Category",
+    "repository": "Repository",
+    "type": "Type",
+    "file": "File",
+    "date": "Date",
+    "actions": "Actions",
+    "active": "Active",
+    "inactive": "Inactive",
+    "yes": "yes",
+    "no": "no",
+    "close": "Close"
+  },
+  "severity": {
+    "critical": "Critical",
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low"
+  },
+  "status": {
+    "open": "Open",
+    "quarantined": "Quarantined",
+    "reviewing": "Reviewing",
+    "false_positive": "False positive",
+    "dismissed": "Dismissed",
+    "scanned": "Scanned",
+    "pending": "Pending",
+    "ready": "Ready",
+    "processing": "Processing",
+    "error": "Error"
+  },
+  "category": {
+    "pii": "Personal data",
+    "credentials": "Credentials",
+    "financial": "Financial"
+  },
+  "login": {
+    "subtitle": "Information Leak Prevention Platform",
+    "email": "Email",
+    "password": "Password",
+    "signingIn": "Signing in...",
+    "signIn": "Sign in",
+    "success": "Signed in successfully",
+    "authError": "Authentication error",
+    "invalidCreds": "Invalid credentials or server unavailable",
+    "defaultAccess": "Default access:"
+  },
+  "dashboard": {
+    "title": "DLP control panel",
+    "subtitle": "Real-time indicators of findings, quarantine and information leak trends.",
+    "loading": "Loading indicators…",
+    "noData": "No data available",
+    "trendSeries": "findings",
+    "stat": {
+      "filesScanned": "Files scanned",
+      "quarantinedHint": "{n} quarantined",
+      "totalFindings": "Total findings",
+      "dismissedHint": "{n} dismissed",
+      "openFindings": "Open findings",
+      "critical": "Critical",
+      "quarantinedCount": "Quarantined",
+      "mttr": "MTTR",
+      "mttrHint": "Mean time to remediation"
+    },
+    "chart": {
+      "trend": "Findings trend",
+      "trendSub": "Last 14 days",
+      "byCategory": "Findings by category",
+      "byCategorySub": "Distribution by data nature",
+      "severity": "Severity",
+      "severitySub": "Findings by risk level",
+      "topTypes": "Most frequent data types",
+      "topTypesSub": "Top 8 detected patterns",
+      "topLocations": "Locations with most findings",
+      "topLocationsSub": "Highest-risk folders"
+    }
+  },
+  "findings": {
+    "title": "DLP Findings",
+    "subtitle": "Sensitive data, credentials and financial records detected in monitored repositories.",
+    "markFp": "Mark false positives ({n})",
+    "searchPlaceholder": "File path or data type…",
+    "results": "{n} results",
+    "empty": "No findings match the applied filters.",
+    "selectPage": "Select page",
+    "col": {
+      "severity": "Severity",
+      "type": "Type",
+      "category": "Category",
+      "file": "File",
+      "confidence": "Conf.",
+      "snippet": "Snippet",
+      "status": "Status",
+      "detected": "Detected",
+      "actions": "Actions"
+    },
+    "fp": {
+      "title": "Mark as false positive",
+      "description": "The finding will be recorded in the false-positive learning set to tune detection.",
+      "reasonPlaceholder": "Discard reason…",
+      "defaultReason": "Manually flagged as false positive"
+    },
+    "actionTitle": {
+      "fp": "Mark as false positive",
+      "restore": "Restore from quarantine",
+      "quarantine": "Move to quarantine"
+    },
+    "toast": {
+      "fpSuccess": "False positives recorded",
+      "fpUpdated": "{n} finding(s) updated",
+      "fpError": "Could not flag as false positive",
+      "quarantineSuccess": "File moved to quarantine",
+      "quarantineError": "Could not quarantine the file",
+      "restoreSuccess": "File restored from quarantine",
+      "restoreError": "Could not restore the file"
+    }
+  },
+  "files": {
+    "title": "Monitored files",
+    "subtitle": "Inventory of files discovered by the incremental scan engine in each repository.",
+    "searchPlaceholder": "File path or hash…",
+    "count": "{n} files",
+    "empty": "No files registered with the applied filters.",
+    "col": {
+      "file": "File",
+      "repository": "Repository",
+      "size": "Size",
+      "findings": "Findings",
+      "status": "Status",
+      "modified": "Modified"
+    }
+  },
+  "remediation": {
+    "title": "Remediation & quarantine",
+    "subtitle": "Reversibly isolated files, finding tagging and action traceability.",
+    "stat": {
+      "quarantined": "Quarantined",
+      "actions": "Recorded actions",
+      "restores": "Restorations"
+    },
+    "tab": {
+      "quarantine": "Quarantined files",
+      "history": "Action history"
+    },
+    "action": {
+      "quarantine": "Quarantine",
+      "restore": "Restoration",
+      "tag": "Tagging",
+      "alert": "Alert"
+    },
+    "restore": "Restore",
+    "emptyQuarantine": "There are currently no quarantined findings.",
+    "emptyHistory": "No remediation actions have been executed yet.",
+    "col": {
+      "severity": "Severity",
+      "type": "Type",
+      "isolatedFile": "Isolated file",
+      "status": "Status",
+      "detected": "Detected",
+      "action": "Action",
+      "file": "File",
+      "actor": "Actor",
+      "date": "Date"
+    },
+    "toast": {
+      "restoreSuccess": "File restored from quarantine",
+      "restoreError": "Could not restore the file"
+    }
+  },
+  "reports": {
+    "title": "Reports",
+    "subtitle": "Export DLP activity in operational (PDF), executive (Word) and analytical (Excel) formats.",
+    "generate": "Generate report",
+    "history": "Report history",
+    "loading": "Loading…",
+    "empty": "No reports have been generated yet.",
+    "download": "Download",
+    "kind": {
+      "pdfLabel": "Operational PDF",
+      "pdfDesc": "Detailed technical findings report",
+      "wordLabel": "Executive Word",
+      "wordDesc": "Executive summary for management",
+      "excelLabel": "Findings Excel",
+      "excelDesc": "Tabular export for analysis"
+    },
+    "toast": {
+      "generated": "Report generated",
+      "statusLabel": "Status: {status}",
+      "generateError": "Could not generate the report",
+      "downloadStarted": "Download started",
+      "downloadError": "Could not download the report"
+    }
+  },
+  "audit": {
+    "title": "Cryptographic audit",
+    "subtitle": "Append-only log with a hash chain (tamper-evident) of accesses and actions per module.",
+    "verify": "Verify integrity",
+    "tab": {
+      "log": "Usage log",
+      "activity": "Activity by user"
+    },
+    "filter": {
+      "module": "Module",
+      "action": "Action",
+      "user": "User",
+      "dateFrom": "From",
+      "dateTo": "To",
+      "onlyErrors": "Errors only"
+    },
+    "modulePlaceholder": "auth, findings…",
+    "actionPlaceholder": "login, quarantine…",
+    "userPlaceholder": "username…",
+    "entries": "{n} entries",
+    "chainOk": "Integrity chain valid",
+    "chainFail": "Chain tampered at entry #{id}",
+    "verified": "{n} entries verified",
+    "empty": "No audit records match the applied filters.",
+    "col": {
+      "date": "Date and time",
+      "user": "User",
+      "module": "Module",
+      "action": "Action",
+      "methodPath": "Method / Route",
+      "code": "Code",
+      "ip": "IP",
+      "duration": "Duration"
+    },
+    "activity": {
+      "empty": "No activity recorded in the period.",
+      "col": {
+        "user": "User",
+        "actions": "Actions",
+        "logins": "Sign-ins",
+        "errors": "Errors",
+        "lastAccess": "Last access"
+      }
+    },
+    "export": {
+      "success": "Export downloaded",
+      "error": "Could not export the log"
+    }
+  },
+  "repositories": {
+    "title": "Repositories",
+    "subtitle": "SMB, Google Drive or local path data sources with time windows and rate limits.",
+    "new": "New repository",
+    "paused": "Paused",
+    "cron": "Cron",
+    "threshold": "Threshold",
+    "autoQuarantine": "Auto-quarantine",
+    "scanNow": "Scan now",
+    "history": "History",
+    "pause": "Pause",
+    "activate": "Activate",
+    "loading": "Loading repositories…",
+    "empty": "No repositories configured. Create one to start scanning.",
+    "type": {
+      "local": "Local path",
+      "smb": "SMB / CIFS",
+      "gdrive": "Google Drive"
+    },
+    "form": {
+      "title": "New repository",
+      "subtitle": "Define the source and the incremental scan policy.",
+      "name": "Name",
+      "namePlaceholder": "e.g. Billing Server",
+      "type": "Type",
+      "cron": "Cron",
+      "basePath": "Base path",
+      "basePathPlaceholder": "E:\\data  ·  //server/share  ·  gdrive://folder",
+      "threshold": "Semantic threshold",
+      "autoQuarantine": "Automatic quarantine",
+      "create": "Create repository"
+    },
+    "runs": {
+      "title": "Scan history",
+      "empty": "No scans recorded for this repository.",
+      "start": "Start",
+      "end": "End",
+      "files": "Files"
+    },
+    "toast": {
+      "created": "Repository created",
+      "createError": "Could not create",
+      "scanDone": "Scan completed",
+      "scanProcessed": "{n} files processed ({status})",
+      "scanError": "The scan failed",
+      "updateError": "Could not update the repository"
+    }
+  },
+  "users": {
+    "title": "Users & roles",
+    "subtitle": "Role-based access control (RBAC): administrator, SOC analyst and auditor.",
+    "new": "New user",
+    "noRole": "no role",
+    "role": {
+      "administrador": "Administrator",
+      "analista_soc": "SOC Analyst",
+      "auditor": "Auditor"
+    },
+    "col": {
+      "user": "User",
+      "email": "Email",
+      "roles": "Roles",
+      "organization": "Organization",
+      "status": "Status"
+    },
+    "form": {
+      "title": "New user",
+      "user": "User",
+      "organization": "Organization",
+      "email": "Email",
+      "password": "Password",
+      "passwordPlaceholder": "Minimum 12 characters",
+      "roles": "Roles",
+      "create": "Create user"
+    },
+    "toast": {
+      "created": "User created",
+      "createError": "Could not create the user"
+    }
+  },
+  "errors": {
+    "forbiddenTitle": "Access denied",
+    "forbiddenDesc": "Your current role does not have the required permissions to view this module.",
+    "notFoundTitle": "Page not found",
+    "notFoundDesc": "The requested route does not exist or was moved.",
+    "backHome": "Back to dashboard"
+  },
+  "chat": {
+    "title": "DLP Assistant",
+    "open": "Open assistant",
+    "close": "Close assistant",
+    "welcome": "Hi, I'm the DLP-Lite assistant. Ask me about findings, quarantine, reports or security policies.",
+    "placeholder": "Type your question…",
+    "send": "Send",
+    "speak": "Speak",
+    "stop": "Stop",
+    "recording": "Recording… tap to stop",
+    "listening": "Listening…",
+    "thinking": "Thinking…",
+    "clear": "Clear conversation",
+    "voiceError": "Could not recognize the audio",
+    "textError": "Could not get a response",
+    "you": "You",
+    "assistant": "Assistant"
+  }
+}

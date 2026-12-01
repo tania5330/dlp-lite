@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import importlib.util
 
 from fastapi import APIRouter, Depends
 from sqlalchemy import text
@@ -11,6 +12,7 @@ from app.core.config import settings
 from app.integrations.langflow_client import LangFlowClient
 from app.integrations.n8n_client import N8NClient
 from app.integrations.vault_client import VaultClient
+from app.services.extractors.pdf_ocr import native_ocr_available
 
 router = APIRouter(tags=["health"])
 
@@ -42,8 +44,12 @@ async def ready(db: AsyncSession = Depends(get_db)):
     checks["n8n"] = await _safe(N8NClient(settings.n8n_url).ping())
     checks["langflow"] = await _safe(LangFlowClient().ping())
 
+    # Capacidades nativas: OCR (Tesseract + poppler) y escaneo SMB por URL.
+    checks["ocr"] = native_ocr_available()
+    checks["smb"] = importlib.util.find_spec("smbclient") is not None
+
     required = {"postgres"}
-    # Dependencias opcionales (Redis/n8n/LangFlow) degradan pero no bloquean readiness.
+    # Dependencias opcionales (Redis/n8n/LangFlow/OCR/SMB) degradan pero no bloquean readiness.
     ready_ok = all(checks.get(k, False) for k in required)
     return {
         "status": "ok" if ready_ok and all(checks.values()) else "degraded",

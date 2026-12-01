@@ -1,24 +1,386 @@
 {
+  "app": {
+    "name": "DLP-Lite"
+  },
   "nav": {
+    "sectionMonitoring": "Supervisión",
+    "sectionAdmin": "Administración",
     "dashboard": "Dashboard",
-    "findings": "Hallazgos",
-    "files": "Archivos",
-    "remediation": "Remediación",
-    "reports": "Reportes",
-    "audit": "Auditoría",
+    "findings": "Hallazgos DLP",
+    "files": "Archivos Monitoreados",
+    "remediation": "Remediación & Cuarentena",
+    "reports": "Reportes Ejecutivos",
+    "audit": "Auditoría Criptográfica",
     "repositories": "Repositorios",
-    "organizations": "Organizaciones",
-    "featureFlags": "Feature flags",
-    "falsePositives": "Falsos positivos",
-    "users": "Usuarios",
-    "roles": "Roles"
+    "users": "Usuarios y Roles"
+  },
+  "sidebar": {
+    "engineActive": "Motor DLP Activo",
+    "engineSubtitle": "PostgreSQL 18 · Local"
+  },
+  "header": {
+    "noOrg": "Sin organización",
+    "logout": "Salir",
+    "darkMode": "Modo oscuro",
+    "lightMode": "Modo claro",
+    "language": "Idioma",
+    "spanish": "Español",
+    "english": "Inglés"
   },
   "common": {
-    "save": "Guardar",
     "cancel": "Cancelar",
-    "delete": "Eliminar",
     "confirm": "Confirmar",
+    "clear": "Limpiar",
+    "search": "Buscar",
     "loading": "Cargando…",
-    "empty": "Sin datos"
+    "all": "Todos",
+    "allF": "Todas",
+    "severity": "Severidad",
+    "status": "Estado",
+    "category": "Categoría",
+    "repository": "Repositorio",
+    "type": "Tipo",
+    "file": "Archivo",
+    "date": "Fecha",
+    "actions": "Acciones",
+    "active": "Activo",
+    "inactive": "Inactivo",
+    "yes": "sí",
+    "no": "no",
+    "close": "Cerrar"
+  },
+  "severity": {
+    "critical": "Crítica",
+    "high": "Alta",
+    "medium": "Media",
+    "low": "Baja"
+  },
+  "status": {
+    "open": "Abierto",
+    "quarantined": "En cuarentena",
+    "reviewing": "En revisión",
+    "false_positive": "Falso positivo",
+    "dismissed": "Descartado",
+    "scanned": "Escaneado",
+    "pending": "Pendiente",
+    "ready": "Listo",
+    "processing": "Procesando",
+    "error": "Error"
+  },
+  "category": {
+    "pii": "Datos personales",
+    "credentials": "Credenciales",
+    "financial": "Financiero"
+  },
+  "login": {
+    "subtitle": "Plataforma de Prevención de Fuga de Información",
+    "email": "Correo Electrónico",
+    "password": "Contraseña",
+    "signingIn": "Autenticando...",
+    "signIn": "Iniciar sesión",
+    "success": "Sesión iniciada correctamente",
+    "authError": "Error de autenticación",
+    "invalidCreds": "Credenciales inválidas o servidor no disponible",
+    "defaultAccess": "Acceso predeterminado:"
+  },
+  "dashboard": {
+    "title": "Panel de control DLP",
+    "subtitle": "Indicadores en tiempo real de hallazgos, cuarentena y tendencias de fuga de información.",
+    "loading": "Cargando indicadores…",
+    "noData": "Sin datos disponibles",
+    "trendSeries": "hallazgos",
+    "stat": {
+      "filesScanned": "Archivos escaneados",
+      "quarantinedHint": "{n} en cuarentena",
+      "totalFindings": "Hallazgos totales",
+      "dismissedHint": "{n} descartados",
+      "openFindings": "Hallazgos abiertos",
+      "critical": "Críticos",
+      "quarantinedCount": "En cuarentena",
+      "mttr": "MTTR",
+      "mttrHint": "Tiempo medio de remediación"
+    },
+    "chart": {
+      "trend": "Tendencia de hallazgos",
+      "trendSub": "Últimos 14 días",
+      "byCategory": "Hallazgos por categoría",
+      "byCategorySub": "Distribución por naturaleza del dato",
+      "severity": "Severidad",
+      "severitySub": "Hallazgos por nivel de riesgo",
+      "topTypes": "Tipos de dato más frecuentes",
+      "topTypesSub": "Top 8 patrones detectados",
+      "topLocations": "Ubicaciones con más hallazgos",
+      "topLocationsSub": "Carpetas de mayor riesgo"
+    }
+  },
+  "findings": {
+    "title": "Hallazgos DLP",
+    "subtitle": "Datos sensibles, credenciales y registros financieros detectados en los repositorios monitoreados.",
+    "markFp": "Marcar falsos positivos ({n})",
+    "searchPlaceholder": "Ruta de archivo o tipo de dato…",
+    "results": "{n} resultados",
+    "empty": "No se encontraron hallazgos con los filtros aplicados.",
+    "selectPage": "Seleccionar página",
+    "col": {
+      "severity": "Severidad",
+      "type": "Tipo",
+      "category": "Categoría",
+      "file": "Archivo",
+      "confidence": "Conf.",
+      "snippet": "Extracto",
+      "status": "Estado",
+      "detected": "Detectado",
+      "actions": "Acciones"
+    },
+    "fp": {
+      "title": "Marcar como falso positivo",
+      "description": "El hallazgo se registrará en el aprendizaje de falsos positivos para ajustar la detección.",
+      "reasonPlaceholder": "Motivo del descarte…",
+      "defaultReason": "Marcado manualmente como falso positivo"
+    },
+    "actionTitle": {
+      "fp": "Marcar como falso positivo",
+      "restore": "Restaurar desde cuarentena",
+      "quarantine": "Mover a cuarentena"
+    },
+    "toast": {
+      "fpSuccess": "Falsos positivos registrados",
+      "fpUpdated": "{n} hallazgo(s) actualizados",
+      "fpError": "No se pudo marcar como falso positivo",
+      "quarantineSuccess": "Archivo movido a cuarentena",
+      "quarantineError": "No se pudo poner en cuarentena",
+      "restoreSuccess": "Archivo restaurado desde cuarentena",
+      "restoreError": "No se pudo restaurar"
+    }
+  },
+  "files": {
+    "title": "Archivos monitoreados",
+    "subtitle": "Inventario de archivos descubiertos por el motor de escaneo incremental en cada repositorio.",
+    "searchPlaceholder": "Ruta o hash del archivo…",
+    "count": "{n} archivos",
+    "empty": "No hay archivos registrados con los filtros aplicados.",
+    "col": {
+      "file": "Archivo",
+      "repository": "Repositorio",
+      "size": "Tamaño",
+      "findings": "Hallazgos",
+      "status": "Estado",
+      "modified": "Modificado"
+    }
+  },
+  "remediation": {
+    "title": "Remediación y cuarentena",
+    "subtitle": "Archivos aislados de forma reversible, etiquetado de hallazgos y trazabilidad de acciones.",
+    "stat": {
+      "quarantined": "En cuarentena",
+      "actions": "Acciones registradas",
+      "restores": "Restauraciones"
+    },
+    "tab": {
+      "quarantine": "Archivos en cuarentena",
+      "history": "Historial de acciones"
+    },
+    "action": {
+      "quarantine": "Cuarentena",
+      "restore": "Restauración",
+      "tag": "Etiquetado",
+      "alert": "Alerta"
+    },
+    "restore": "Restaurar",
+    "emptyQuarantine": "No hay hallazgos en cuarentena actualmente.",
+    "emptyHistory": "Aún no se han ejecutado acciones de remediación.",
+    "col": {
+      "severity": "Severidad",
+      "type": "Tipo",
+      "isolatedFile": "Archivo aislado",
+      "status": "Estado",
+      "detected": "Detectado",
+      "action": "Acción",
+      "file": "Archivo",
+      "actor": "Actor",
+      "date": "Fecha"
+    },
+    "toast": {
+      "restoreSuccess": "Archivo restaurado desde cuarentena",
+      "restoreError": "No se pudo restaurar"
+    }
+  },
+  "reports": {
+    "title": "Reportes",
+    "subtitle": "Exporta la actividad DLP en formatos operativo (PDF), ejecutivo (Word) y analítico (Excel).",
+    "generate": "Generar reporte",
+    "history": "Historial de reportes",
+    "loading": "Cargando…",
+    "empty": "Todavía no se han generado reportes.",
+    "download": "Descargar",
+    "kind": {
+      "pdfLabel": "PDF operacional",
+      "pdfDesc": "Informe técnico detallado de hallazgos",
+      "wordLabel": "Word ejecutivo",
+      "wordDesc": "Resumen ejecutivo para dirección",
+      "excelLabel": "Excel de hallazgos",
+      "excelDesc": "Exportación tabular para análisis"
+    },
+    "toast": {
+      "generated": "Reporte generado",
+      "statusLabel": "Estado: {status}",
+      "generateError": "No se pudo generar el reporte",
+      "downloadStarted": "Descarga iniciada",
+      "downloadError": "No se pudo descargar el reporte"
+    }
+  },
+  "audit": {
+    "title": "Auditoría criptográfica",
+    "subtitle": "Bitácora append-only con cadena de hashes (tamper-evident) de accesos y acciones por módulo.",
+    "verify": "Verificar integridad",
+    "tab": {
+      "log": "Bitácora de uso",
+      "activity": "Actividad por usuario"
+    },
+    "filter": {
+      "module": "Módulo",
+      "action": "Acción",
+      "user": "Usuario",
+      "dateFrom": "Desde",
+      "dateTo": "Hasta",
+      "onlyErrors": "Solo errores"
+    },
+    "modulePlaceholder": "auth, findings…",
+    "actionPlaceholder": "login, quarantine…",
+    "userPlaceholder": "nombre de usuario…",
+    "entries": "{n} entradas",
+    "chainOk": "Cadena de integridad válida",
+    "chainFail": "Cadena alterada en el registro #{id}",
+    "verified": "{n} entradas verificadas",
+    "empty": "No hay registros de auditoría con los filtros aplicados.",
+    "col": {
+      "date": "Fecha y hora",
+      "user": "Usuario",
+      "module": "Módulo",
+      "action": "Acción",
+      "methodPath": "Método / Ruta",
+      "code": "Código",
+      "ip": "IP",
+      "duration": "Duración"
+    },
+    "activity": {
+      "empty": "Sin actividad registrada en el periodo.",
+      "col": {
+        "user": "Usuario",
+        "actions": "Acciones",
+        "logins": "Inicios de sesión",
+        "errors": "Errores",
+        "lastAccess": "Último acceso"
+      }
+    },
+    "export": {
+      "success": "Exportación descargada",
+      "error": "No se pudo exportar la bitácora"
+    }
+  },
+  "repositories": {
+    "title": "Repositorios",
+    "subtitle": "Fuentes de datos SMB, Google Drive o rutas locales con ventanas horarias y límites de velocidad.",
+    "new": "Nuevo repositorio",
+    "paused": "Pausado",
+    "cron": "Cron",
+    "threshold": "Umbral",
+    "autoQuarantine": "Auto-cuarentena",
+    "scanNow": "Escanear ahora",
+    "history": "Historial",
+    "pause": "Pausar",
+    "activate": "Activar",
+    "loading": "Cargando repositorios…",
+    "empty": "No hay repositorios configurados. Crea uno para empezar a escanear.",
+    "type": {
+      "local": "Ruta local",
+      "smb": "SMB / CIFS",
+      "gdrive": "Google Drive"
+    },
+    "form": {
+      "title": "Nuevo repositorio",
+      "subtitle": "Define la fuente y la política de escaneo incremental.",
+      "name": "Nombre",
+      "namePlaceholder": "Ej. Servidor de Facturación",
+      "type": "Tipo",
+      "cron": "Cron",
+      "basePath": "Ruta base",
+      "basePathPlaceholder": "E:\\datos  ·  //servidor/compartido  ·  gdrive://carpeta",
+      "threshold": "Umbral semántico",
+      "autoQuarantine": "Cuarentena automática",
+      "create": "Crear repositorio"
+    },
+    "runs": {
+      "title": "Historial de escaneos",
+      "empty": "Sin escaneos registrados para este repositorio.",
+      "start": "Inicio",
+      "end": "Fin",
+      "files": "Archivos"
+    },
+    "toast": {
+      "created": "Repositorio creado",
+      "createError": "No se pudo crear",
+      "scanDone": "Escaneo completado",
+      "scanProcessed": "{n} archivos procesados ({status})",
+      "scanError": "El escaneo falló",
+      "updateError": "No se pudo actualizar el repositorio"
+    }
+  },
+  "users": {
+    "title": "Usuarios y roles",
+    "subtitle": "Control de acceso basado en roles (RBAC): administrador, analista SOC y auditor.",
+    "new": "Nuevo usuario",
+    "noRole": "sin rol",
+    "role": {
+      "administrador": "Administrador",
+      "analista_soc": "Analista SOC",
+      "auditor": "Auditor"
+    },
+    "col": {
+      "user": "Usuario",
+      "email": "Correo",
+      "roles": "Roles",
+      "organization": "Organización",
+      "status": "Estado"
+    },
+    "form": {
+      "title": "Nuevo usuario",
+      "user": "Usuario",
+      "organization": "Organización",
+      "email": "Correo",
+      "password": "Contraseña",
+      "passwordPlaceholder": "Mínimo 12 caracteres",
+      "roles": "Roles",
+      "create": "Crear usuario"
+    },
+    "toast": {
+      "created": "Usuario creado",
+      "createError": "No se pudo crear el usuario"
+    }
+  },
+  "errors": {
+    "forbiddenTitle": "Acceso denegado",
+    "forbiddenDesc": "Tu rol actual no cuenta con los permisos necesarios para ver este módulo.",
+    "notFoundTitle": "Página no encontrada",
+    "notFoundDesc": "La ruta solicitada no existe o fue movida.",
+    "backHome": "Volver al panel"
+  },
+  "chat": {
+    "title": "Asistente DLP",
+    "open": "Abrir asistente",
+    "close": "Cerrar asistente",
+    "welcome": "Hola, soy el asistente de DLP-Lite. Pregúntame sobre hallazgos, cuarentena, reportes o políticas de seguridad.",
+    "placeholder": "Escribe tu pregunta…",
+    "send": "Enviar",
+    "speak": "Hablar",
+    "stop": "Detener",
+    "recording": "Grabando… toca para detener",
+    "listening": "Escuchando…",
+    "thinking": "Pensando…",
+    "clear": "Limpiar conversación",
+    "voiceError": "No se pudo reconocer el audio",
+    "textError": "No se pudo obtener respuesta",
+    "you": "Tú",
+    "assistant": "Asistente"
   }
 }

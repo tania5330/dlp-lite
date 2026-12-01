@@ -18,6 +18,7 @@ DEFAULTS: dict[str, dict[str, Any]] = {
     "notify_email": {"default": True, "description": "Notificar por email"},
     "notify_slack": {"default": False, "description": "Notificar por Slack"},
     "notify_telegram": {"default": False, "description": "Notificar por Telegram"},
+    "notify_n8n": {"default": False, "description": "Disparar flujos de n8n (alertas/resúmenes)"},
     "false_positive_learning": {"default": False, "description": "Aprendizaje de FP"},
 }
 

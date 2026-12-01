@@ -8,12 +8,13 @@ import httpx
 
 from app.core.config import settings
 from app.core.feature_flags import FeatureFlagService
+from app.integrations.n8n_client import N8NClient
 
 logger = logging.getLogger(__name__)
 
 
 class NotificationService:
-    CHANNELS = ("email", "slack", "telegram")
+    CHANNELS = ("email", "slack", "telegram", "n8n")
     RATE_WINDOW = 60
     RATE_MAX = 30
 
@@ -62,4 +63,10 @@ class NotificationService:
         if channel == "email":
             logger.info("Email a %s: %s", settings.alert_email_to, subject)
             return True
+        if channel == "n8n":
+            if not settings.n8n_enabled:
+                return False
+            return await N8NClient().trigger_webhook(
+                "dlp-alert", {"subject": subject, "body": body, "severity": severity}
+            )
         return False

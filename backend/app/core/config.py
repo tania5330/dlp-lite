@@ -25,6 +25,8 @@ class Settings(BaseSettings):
 
     redis_url: str = "redis://localhost:6379/0"
     n8n_url: str = "http://localhost:5678"
+    n8n_api_key: str = ""
+    n8n_enabled: bool = False
 
     jwt_secret: str = "change-me"
     jwt_refresh_secret: str = "change-me-refresh"
@@ -45,9 +47,19 @@ class Settings(BaseSettings):
     local_llm_url: str = "http://localhost:11434"
     local_llm_model: str = "llama3.1:8b"
 
+    # Google Gemini (chatbot y transcripción de voz). Obtén la clave en
+    # https://aistudio.google.com/app/apikey — se usa solo si está configurada.
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-1.5-flash"
+
     ocr_lang: str = "spa+eng"
     ocr_dpi: int = 200
     ocr_max_pages: int = 30
+
+    # Rutas explícitas a binarios nativos de OCR (opcionales). Si se dejan
+    # vacías, se auto-detectan los binarios portables de ``<repo>/tools`` o el PATH.
+    tesseract_cmd: str | None = None
+    poppler_path: str | None = None
 
     smtp_host: str | None = None
     smtp_port: int = 587

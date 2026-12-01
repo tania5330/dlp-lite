@@ -4,13 +4,17 @@ import hashlib
 import json
 from datetime import datetime, timezone
 
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.audit import AuditLog
 from app.utils.audit_context import get_audit_actor
 
 GENESIS_HASH = "0" * 64
+
+# Clave del advisory lock de PostgreSQL que serializa la anexión a la cadena.
+# Evita que dos transacciones lean el mismo ``prev_hash`` y la bifurquen (fork).
+_CHAIN_LOCK_KEY = 0x444C5001
 
 
 class AuditService:
@@ -22,6 +26,39 @@ class AuditService:
             select(AuditLog.entry_hash).order_by(AuditLog.id.desc()).limit(1)
         )).scalar_one_or_none()
         return row or GENESIS_HASH
+
+    async def _lock_and_last_hash(self) -> str:
+        """Serializa la anexión y devuelve el último ``entry_hash``.
+
+        Toma un advisory lock de transacción en PostgreSQL antes de leer el
+        último eslabón, de modo que la pareja (leer-último, insertar) sea
+        atómica frente a escrituras concurrentes. El lock se libera
+        automáticamente al confirmar o revertir la transacción.
+        """
+        await self.db.execute(text("SELECT pg_advisory_xact_lock(:key)"), {"key": _CHAIN_LOCK_KEY})
+        return await self._last_hash()
+
+    @staticmethod
+    def _payload_from_row(row: AuditLog) -> dict:
+        ts = row.created_at
+        ts_iso = ts.replace(tzinfo=timezone.utc).isoformat() if ts.tzinfo is None else ts.isoformat()
+        return {
+            "user_id": row.user_id,
+            "username": row.username,
+            "module": row.module,
+            "action": row.action,
+            "method": row.method,
+            "path": row.path,
+            "query": row.query,
+            "status_code": row.status_code,
+            "ip": row.ip,
+            "user_agent": row.user_agent,
+            "request_id": row.request_id,
+            "duration_ms": row.duration_ms,
+            "error": row.error,
+            "extra": row.extra or {},
+            "ts": ts_iso,
+        }
 
     @staticmethod
     def _compute_hash(prev_hash: str, payload: dict) -> str:
@@ -50,7 +87,7 @@ class AuditService:
             "extra": kwargs.get("extra") or {},
             "ts": created_at.isoformat(),
         }
-        prev_hash = await self._last_hash()
+        prev_hash = await self._lock_and_last_hash()
         entry_hash = self._compute_hash(prev_hash, payload)
         log = AuditLog(
             user_id=payload["user_id"],
@@ -79,24 +116,7 @@ class AuditService:
         stmt = select(AuditLog).order_by(AuditLog.id.asc()).limit(limit)
         prev = GENESIS_HASH
         for row in (await self.db.execute(stmt)).scalars():
-            payload = {
-                "user_id": row.user_id,
-                "username": row.username,
-                "module": row.module,
-                "action": row.action,
-                "method": row.method,
-                "path": row.path,
-                "query": row.query,
-                "status_code": row.status_code,
-                "ip": row.ip,
-                "user_agent": row.user_agent,
-                "request_id": row.request_id,
-                "duration_ms": row.duration_ms,
-                "error": row.error,
-                "extra": row.extra or {},
-                "ts": row.created_at.replace(tzinfo=timezone.utc).isoformat()
-                if row.created_at.tzinfo is None else row.created_at.isoformat(),
-            }
+            payload = self._payload_from_row(row)
             expected = self._compute_hash(prev, payload)
             if expected != row.entry_hash:
                 return False, row.id

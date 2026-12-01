@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import time
 from dataclasses import dataclass
@@ -76,18 +77,49 @@ class SemanticDetector:
         payload = {"input_value": text[:20000], "output_type": "json", "input_type": "chat"}
         r = await self._client.post(f"/api/v1/run/{settings.langflow_flow_id}", json=payload)
         r.raise_for_status()
-        data = r.json()
+        return self._parse_response(r.json())
+
+    @staticmethod
+    def _parse_response(data: dict) -> list[SemanticHit]:
+        """Extrae hallazgos tipificados de una respuesta de LangFlow.
+
+        Soporta el sobre de LangFlow 1.x (``outputs[].outputs[].results.message``
+        ``.text`` con un JSON embebido) y, por retrocompatibilidad, el formato
+        plano ``outputs[].findings[]``.
+        """
         out: list[SemanticHit] = []
-        for item in data.get("outputs", []):
-            for f in item.get("findings", []) or []:
+
+        def _emit(items: object) -> None:
+            if not isinstance(items, list):
+                return
+            for f in items:
+                if not isinstance(f, dict):
+                    continue
                 out.append(SemanticHit(
-                    data_type=f.get("type", "unknown"),
+                    data_type=f.get("type") or f.get("data_type") or "unknown",
                     category=f.get("category", "pii"),
                     severity=f.get("severity", "medium"),
-                    confidence=float(f.get("confidence", 0.0)),
+                    confidence=float(f.get("confidence", 0.0) or 0.0),
                     snippet=(f.get("snippet") or "")[:200],
                     source="semantic",
                 ))
+
+        def _scan(node: object) -> None:
+            if isinstance(node, dict):
+                if "findings" in node:
+                    _emit(node["findings"])
+                for value in node.values():
+                    _scan(value)
+            elif isinstance(node, list):
+                for value in node:
+                    _scan(value)
+            elif isinstance(node, str) and "findings" in node:
+                try:
+                    _scan(json.loads(node))
+                except (ValueError, TypeError):
+                    pass
+
+        _scan(data)
         return out
 
     def _fallback(self, text: str) -> list[SemanticHit]:
