@@ -18,6 +18,19 @@
 #       (ver DEPLOYMENT.md) o con el Job `dlp-migrate`.
 # =============================================================================
 
+# Secretos compartidos: se generan UNA sola vez y se inyectan en backend, worker y
+# motor IA. Evita copiar JWT_SECRET/JWT_REFRESH_SECRET/DLP_INTERNAL_TOKEN a mano
+# (Render no comparte secretos entre servicios) y evita que los valores divergan.
+envVarGroups:
+  - name: dlp-secrets
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: DLP_INTERNAL_TOKEN
+        generateValue: true
+
 databases:
   - name: dlp-postgres
     databaseName: dlp
@@ -59,12 +72,8 @@ services:
         fromDatabase: { name: dlp-postgres, property: password }
       - key: REDIS_URL
         fromService: { type: redis, name: dlp-redis, property: connectionString }
-      - key: JWT_SECRET
-        generateValue: true
-      - key: JWT_REFRESH_SECRET
-        generateValue: true
-      - key: DLP_INTERNAL_TOKEN
-        generateValue: true
+      # Secretos compartidos (JWT + token interno) desde el Environment Group.
+      - fromGroup: dlp-secrets
       # --- Valores a completar manualmente en el panel de Render ---
       - key: DLP_DOMAIN
         sync: false
@@ -112,16 +121,8 @@ services:
         fromDatabase: { name: dlp-postgres, property: password }
       - key: REDIS_URL
         fromService: { type: redis, name: dlp-redis, property: connectionString }
-      # NOTA: el worker necesita los MISMOS secretos que el backend. Render no
-      # permite referenciar secretos entre servicios; copia aquí los valores de
-      # JWT_SECRET / JWT_REFRESH_SECRET / DLP_INTERNAL_TOKEN que generó el backend
-      # (o defínelos como un Environment Group compartido desde el panel).
-      - key: JWT_SECRET
-        sync: false
-      - key: JWT_REFRESH_SECRET
-        sync: false
-      - key: DLP_INTERNAL_TOKEN
-        sync: false
+      # Mismos secretos que el backend, vía el Environment Group compartido.
+      - fromGroup: dlp-secrets
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL
@@ -152,9 +153,9 @@ services:
       # la pestaña Internal del servicio en el panel de Render.
       - key: DLP_BACKEND_URL
         sync: false
-      # Debe coincidir con DLP_INTERNAL_TOKEN del backend.
-      - key: INTERNAL_TOKEN
-        sync: false
+      # Token interno compartido con el backend (mismo valor, vía Environment Group).
+      # El motor IA lo lee como DLP_INTERNAL_TOKEN (con fallback a INTERNAL_TOKEN).
+      - fromGroup: dlp-secrets
       - key: ACTIVE_MODEL
         value: OpenMed
       - key: N8N_WEBHOOK_BASE

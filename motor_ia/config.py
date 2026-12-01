@@ -79,7 +79,9 @@ class Settings:
     # Endpoint interno de DLP-lite donde se publican hallazgos críticos hallados en
     # modo inferencia manual. Debe estar protegido por X-Internal-Token.
     dlp_ingest_path: str = _env("DLP_INGEST_PATH", "/api/v1/internal/findings")
-    internal_token: str = _env("INTERNAL_TOKEN", "ChangeMe_Internal_Token_2025!")
+    # Acepta DLP_INTERNAL_TOKEN (nombre usado por el backend y por el Environment
+    # Group de Render) con fallback a INTERNAL_TOKEN por compatibilidad con .env local.
+    internal_token: str = _env("DLP_INTERNAL_TOKEN", "") or _env("INTERNAL_TOKEN", "ChangeMe_Internal_Token_2025!")
     dlp_timeout: float = _env_float("DLP_TIMEOUT", 10.0)
 
     # ------------------------------------------------------------ motor IA

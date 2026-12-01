@@ -87,8 +87,10 @@ uvicorn api.main:app --host 0.0.0.0 --port 8502 # API interno /detect (8502)
 3. Completa las variables marcadas con `sync: false`:
    - `DLP_DOMAIN`, `DLP_ORIGIN` (URL del frontend en Vercel), `DLP_ADMIN_EMAIL`,
      `DLP_ADMIN_PASSWORD`, `GEMINI_API_KEY`, `LANGFLOW_URL`, `N8N_URL`.
-   - En el worker: copia `JWT_SECRET`, `JWT_REFRESH_SECRET` y `DLP_INTERNAL_TOKEN`
-     generados por el backend (Render no comparte secretos entre servicios).
+   - El worker y el motor IA **no requieren copiar nada**: `JWT_SECRET`,
+     `JWT_REFRESH_SECRET` y `DLP_INTERNAL_TOKEN` se generan **una sola vez** en el
+     Environment Group `dlp-secrets` (definido en `render.yaml`) y Render los inyecta
+     automáticamente en backend, worker y motor IA.
 4. Tras el primer deploy, aplica las migraciones. Opción A (Job de Render) o
    opción B (SSH/Shell del servicio backend):
 
@@ -118,8 +120,9 @@ uvicorn api.main:app --host 0.0.0.0 --port 8502 # API interno /detect (8502)
 
 - El servicio `dlp-motor-ia` expone el Streamlit en `$PORT` (8501, público) y el API
   interno `/detect` en 8502 **dentro del contenedor**.
-- Configura `DLP_BACKEND_URL`, `INTERNAL_TOKEN` (debe coincidir con el backend),
-  `N8N_WEBHOOK_BASE` y `LANGFLOW_URL`.
+- Configura `DLP_BACKEND_URL`, `N8N_WEBHOOK_BASE` y `LANGFLOW_URL`. El token interno
+  llega por el Environment Group `dlp-secrets` y se lee como `DLP_INTERNAL_TOKEN`
+  (el código acepta también `INTERNAL_TOKEN` como fallback).
 
 **Acceso del backend a `/detect` (puerto 8502).** Render enruta solo un puerto
 público por web service (`$PORT`), pero los servicios de la misma cuenta y región
@@ -183,8 +186,8 @@ Referencia completa en [.env.example](file:///c:/SOFTWARE/SEGURIDAD/dlp-lite/.en
 | `DLP_ORIGIN` | Backend | Origen permitido por CORS (dominio del frontend). |
 | `POSTGRES_*` | Backend/Worker | Conexión PostgreSQL. |
 | `REDIS_URL` | Backend/Worker | Requerido por Celery. |
-| `JWT_SECRET` / `JWT_REFRESH_SECRET` | Backend/Worker | Firma de tokens; mismos valores en ambos. |
-| `DLP_INTERNAL_TOKEN` | Backend/Motor IA | Autentica hallazgos internos; debe coincidir. |
+| `JWT_SECRET` / `JWT_REFRESH_SECRET` | Backend/Worker | Firma de tokens; mismo valor vía Environment Group `dlp-secrets`. |
+| `DLP_INTERNAL_TOKEN` | Backend/Motor IA | Autentica hallazgos internos; mismo valor vía `dlp-secrets`. |
 | `GEMINI_API_KEY` / `GEMINI_MODEL` | Backend | Chatbot y transcripción de voz (`gemini-2.5-flash`). |
 | `DLP_BACKEND_URL` | Motor IA | URL del backend para publicar hallazgos. |
 | `ACTIVE_MODEL` | Motor IA | Modelo activo (`OpenMed` por defecto). |
