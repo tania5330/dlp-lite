@@ -50,7 +50,7 @@ class Settings(BaseSettings):
     # Google Gemini (chatbot y transcripción de voz). Obtén la clave en
     # https://aistudio.google.com/app/apikey — se usa solo si está configurada.
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-1.5-flash"
+    gemini_model: str = "gemini-2.5-flash"
 
     ocr_lang: str = "spa+eng"
     ocr_dpi: int = 200

@@ -26,7 +26,8 @@ import {
 import { dashboardApi } from '@/api/dashboard.api';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { StatCard } from '@/components/ui/StatCard';
-import { CATEGORY_HEX, CATEGORY_LABEL, SEVERITY_HEX, SEVERITY_LABEL } from '@/lib/severity';
+import { CATEGORY_HEX, SEVERITY_HEX } from '@/lib/severity';
+import { useI18n } from '@/lib/i18n';
 
 function ChartCard({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {
   return (
@@ -52,23 +53,25 @@ const tooltipStyle = {
 const axisProps = { stroke: '#94a3b8', fontSize: 11, tickLine: false } as const;
 
 export function DashboardPage() {
+  const { t, locale } = useI18n();
+  const numLocale = locale === 'en' ? 'en-US' : 'es-ES';
   const { data, isLoading } = useQuery({ queryKey: ['dashboard'], queryFn: dashboardApi.summary });
 
   if (isLoading) {
-    return <div className="card p-10 text-center text-sm text-slate-500">Cargando indicadores…</div>;
+    return <div className="card p-10 text-center text-sm text-slate-500">{t('dashboard.loading')}</div>;
   }
   if (!data) {
-    return <div className="card p-10 text-center text-sm text-slate-500">Sin datos disponibles</div>;
+    return <div className="card p-10 text-center text-sm text-slate-500">{t('dashboard.noData')}</div>;
   }
 
   const severityData = Object.entries(data.by_severity ?? {}).map(([key, value]) => ({
-    name: SEVERITY_LABEL[key] ?? key,
+    name: t(`severity.${key}`),
     key,
     value,
   }));
 
   const categoryData = Object.entries(data.by_category ?? {}).map(([key, value]) => ({
-    name: CATEGORY_LABEL[key] ?? key,
+    name: t(`category.${key}`),
     key,
     value,
   }));
@@ -90,56 +93,53 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="Panel de control DLP"
-        subtitle="Indicadores en tiempo real de hallazgos, cuarentena y tendencias de fuga de información."
-      />
+      <PageHeader title={t('dashboard.title')} subtitle={t('dashboard.subtitle')} />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
         <StatCard
-          label="Archivos escaneados"
-          value={data.total_files.toLocaleString('es-ES')}
+          label={t('dashboard.stat.filesScanned')}
+          value={data.total_files.toLocaleString(numLocale)}
           icon={<ScanLine className="h-5 w-5" />}
           tone="brand"
-          hint={`${data.quarantined_files} en cuarentena`}
+          hint={t('dashboard.stat.quarantinedHint', { n: data.quarantined_files })}
         />
         <StatCard
-          label="Hallazgos totales"
-          value={data.total_findings.toLocaleString('es-ES')}
+          label={t('dashboard.stat.totalFindings')}
+          value={data.total_findings.toLocaleString(numLocale)}
           icon={<FileSearch className="h-5 w-5" />}
           tone="purple"
-          hint={`${data.dismissed_findings} descartados`}
+          hint={t('dashboard.stat.dismissedHint', { n: data.dismissed_findings })}
         />
         <StatCard
-          label="Hallazgos abiertos"
-          value={data.open_findings.toLocaleString('es-ES')}
+          label={t('dashboard.stat.openFindings')}
+          value={data.open_findings.toLocaleString(numLocale)}
           icon={<AlertTriangle className="h-5 w-5" />}
           tone="amber"
         />
         <StatCard
-          label="Críticos"
-          value={(data.by_severity?.critical ?? 0).toLocaleString('es-ES')}
+          label={t('dashboard.stat.critical')}
+          value={(data.by_severity?.critical ?? 0).toLocaleString(numLocale)}
           icon={<ShieldAlert className="h-5 w-5" />}
           tone="red"
         />
         <StatCard
-          label="En cuarentena"
-          value={data.quarantined_findings.toLocaleString('es-ES')}
+          label={t('dashboard.stat.quarantinedCount')}
+          value={data.quarantined_findings.toLocaleString(numLocale)}
           icon={<FolderLock className="h-5 w-5" />}
           tone="purple"
         />
         <StatCard
-          label="MTTR"
+          label={t('dashboard.stat.mttr')}
           value={data.mttr_hours != null ? `${data.mttr_hours} h` : '—'}
           icon={<Clock className="h-5 w-5" />}
           tone="emerald"
-          hint="Tiempo medio de remediación"
+          hint={t('dashboard.stat.mttrHint')}
         />
       </div>
 
       <div className="grid gap-5 xl:grid-cols-3">
         <div className="xl:col-span-2">
-          <ChartCard title="Tendencia de hallazgos" subtitle="Últimos 14 días">
+          <ChartCard title={t('dashboard.chart.trend')} subtitle={t('dashboard.chart.trendSub')}>
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={trendData} margin={{ top: 5, right: 12, left: -18, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
@@ -159,7 +159,7 @@ export function DashboardPage() {
           </ChartCard>
         </div>
 
-        <ChartCard title="Hallazgos por categoría" subtitle="Distribución por naturaleza del dato">
+        <ChartCard title={t('dashboard.chart.byCategory')} subtitle={t('dashboard.chart.byCategorySub')}>
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie
@@ -180,7 +180,7 @@ export function DashboardPage() {
           </ResponsiveContainer>
         </ChartCard>
 
-        <ChartCard title="Severidad" subtitle="Hallazgos por nivel de riesgo">
+        <ChartCard title={t('dashboard.chart.severity')} subtitle={t('dashboard.chart.severitySub')}>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={severityData} margin={{ top: 5, right: 12, left: -18, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
@@ -196,7 +196,7 @@ export function DashboardPage() {
           </ResponsiveContainer>
         </ChartCard>
 
-        <ChartCard title="Tipos de dato más frecuentes" subtitle="Top 8 patrones detectados">
+        <ChartCard title={t('dashboard.chart.topTypes')} subtitle={t('dashboard.chart.topTypesSub')}>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={typeData} layout="vertical" margin={{ top: 5, right: 16, left: 30, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" horizontal={false} />
@@ -208,7 +208,7 @@ export function DashboardPage() {
           </ResponsiveContainer>
         </ChartCard>
 
-        <ChartCard title="Ubicaciones con más hallazgos" subtitle="Carpetas de mayor riesgo">
+        <ChartCard title={t('dashboard.chart.topLocations')} subtitle={t('dashboard.chart.topLocationsSub')}>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={locationData} layout="vertical" margin={{ top: 5, right: 16, left: 10, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" horizontal={false} />

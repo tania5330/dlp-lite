@@ -22,12 +22,32 @@ export interface AuditListParams {
   module?: string;
   action?: string;
   username?: string;
+  date_from?: string;
+  date_to?: string;
+  only_errors?: boolean;
+}
+
+export interface AuditActivityRow {
+  username: string;
+  actions: number;
+  logins: number;
+  errors: number;
+  last_access: string | null;
+}
+
+export interface ActivityParams {
+  date_from?: string;
+  date_to?: string;
 }
 
 export const auditApi = {
   async list(params: AuditListParams) {
     const { data } = await client.get('/audit', { params });
     return data as { items: AuditEntry[]; total: number };
+  },
+  async activity(params: ActivityParams = {}) {
+    const { data } = await client.get('/audit/activity', { params });
+    return data as { items: AuditActivityRow[] };
   },
   async verify() {
     const { data } = await client.get('/audit/verify');

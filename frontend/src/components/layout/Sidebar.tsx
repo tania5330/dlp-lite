@@ -13,29 +13,31 @@ import {
 import { useAuthStore } from '@/store/authStore';
 import { hasPermission, Permission, Role } from '@/lib/permissions';
 import { cn } from '@/lib/cn';
+import { useT } from '@/lib/i18n';
 
 interface NavItem {
   to: string;
-  label: string;
+  labelKey: string;
   icon: typeof Shield;
   permission?: Permission;
 }
 
 const MONITORING: NavItem[] = [
-  { to: '/', label: 'Dashboard', icon: LayoutDashboard },
-  { to: '/findings', label: 'Hallazgos DLP', icon: AlertTriangle, permission: 'finding:read' },
-  { to: '/files', label: 'Archivos Monitoreados', icon: FileText, permission: 'file:read' },
-  { to: '/remediation', label: 'Remediación & Cuarentena', icon: ShieldCheck, permission: 'remediation:read' },
-  { to: '/reports', label: 'Reportes Ejecutivos', icon: BarChart3, permission: 'report:read' },
-  { to: '/audit', label: 'Auditoría Criptográfica', icon: ScrollText, permission: 'audit:read' },
-  { to: '/repositories', label: 'Repositorios', icon: Server, permission: 'repository:read' },
+  { to: '/', labelKey: 'nav.dashboard', icon: LayoutDashboard },
+  { to: '/findings', labelKey: 'nav.findings', icon: AlertTriangle, permission: 'finding:read' },
+  { to: '/files', labelKey: 'nav.files', icon: FileText, permission: 'file:read' },
+  { to: '/remediation', labelKey: 'nav.remediation', icon: ShieldCheck, permission: 'remediation:read' },
+  { to: '/reports', labelKey: 'nav.reports', icon: BarChart3, permission: 'report:read' },
+  { to: '/audit', labelKey: 'nav.audit', icon: ScrollText, permission: 'audit:read' },
+  { to: '/repositories', labelKey: 'nav.repositories', icon: Server, permission: 'repository:read' },
 ];
 
 const ADMIN: NavItem[] = [
-  { to: '/users', label: 'Usuarios y Roles', icon: Users, permission: 'user:read' },
+  { to: '/users', labelKey: 'nav.users', icon: Users, permission: 'user:read' },
 ];
 
 function Section({ title, items, visible }: { title: string; items: NavItem[]; visible: boolean }) {
+  const t = useT();
   if (!visible) return null;
   return (
     <>
@@ -57,7 +59,7 @@ function Section({ title, items, visible }: { title: string; items: NavItem[]; v
           }
         >
           <item.icon className="h-4 w-4 shrink-0" />
-          <span>{item.label}</span>
+          <span>{t(item.labelKey)}</span>
         </NavLink>
       ))}
     </>
@@ -67,6 +69,7 @@ function Section({ title, items, visible }: { title: string; items: NavItem[]; v
 export function Sidebar() {
   const user = useAuthStore((s) => s.user);
   const roles = (user?.roles ?? []) as Role[];
+  const t = useT();
 
   const allowed = (i: NavItem) =>
     !i.permission || hasPermission({ roles, isSuperadmin: user?.isSuperadmin }, i.permission);
@@ -89,17 +92,17 @@ export function Sidebar() {
       </div>
 
       <nav className="flex-1 space-y-1.5 overflow-y-auto p-4">
-        <Section title="Supervisión" items={monitoring} visible={monitoring.length > 0} />
-        <Section title="Administración" items={admin} visible={admin.length > 0} />
+        <Section title={t('nav.sectionMonitoring')} items={monitoring} visible={monitoring.length > 0} />
+        <Section title={t('nav.sectionAdmin')} items={admin} visible={admin.length > 0} />
       </nav>
 
       <div className="border-t border-slate-100 p-4 dark:border-slate-800">
         <div className="rounded-xl border border-slate-100 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-800/50">
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse-dot" />
-            <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">Motor DLP Activo</span>
+            <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">{t('sidebar.engineActive')}</span>
           </div>
-          <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">PostgreSQL 18 · Local</p>
+          <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">{t('sidebar.engineSubtitle')}</p>
         </div>
       </div>
     </aside>

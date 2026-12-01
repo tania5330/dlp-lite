@@ -1,0 +1,24 @@
+# Dependencias y build (se regeneran dentro del contenedor)
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+
+# Secretos y variables de entorno
+.env
+.env.*
+!.env.example
+
+# Logs y temporales
+*.log
+.vite/
+
+# Control de versiones / IDE
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Sistema operativo
+Thumbs.db
+.DS_Store

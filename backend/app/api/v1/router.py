@@ -1,13 +1,14 @@
 from fastapi import APIRouter
 
 from app.api.v1 import (
-    audit, auth, dashboard, feature_flags, files, findings, health,
+    audit, auth, chat, dashboard, feature_flags, files, findings, health,
     internal, organizations, remediation, reports, repositories, users,
 )
 
 api_router = APIRouter()
 api_router.include_router(health.router)
 api_router.include_router(auth.router)
+api_router.include_router(chat.router)
 api_router.include_router(users.router)
 api_router.include_router(organizations.router)
 api_router.include_router(feature_flags.router)

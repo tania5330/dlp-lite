@@ -1,9 +1,11 @@
 import { Outlet } from 'react-router-dom';
-import { Building2, LogOut, Moon, Sun, UserCircle2 } from 'lucide-react';
+import { Building2, Languages, LogOut, Moon, Sun, UserCircle2 } from 'lucide-react';
 import { Sidebar } from './Sidebar';
+import { ChatWidget } from '@/components/chat/ChatWidget';
 import { useAuthStore } from '@/store/authStore';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useOrganization } from '@/contexts/OrganizationContext';
+import { useI18n, Locale } from '@/lib/i18n';
 
 export function AppLayout() {
   const logout = useAuthStore((s) => s.logout);
@@ -11,6 +13,7 @@ export function AppLayout() {
   const user = useAuthStore((s) => s.user);
   const { theme, toggle } = useTheme();
   const { orgs, currentOrg, setCurrentOrg } = useOrganization();
+  const { t, locale, setLocale } = useI18n();
 
   const handleOrgChange = (id: number) => {
     const org = orgs.find((o) => o.id === id);
@@ -40,15 +43,32 @@ export function AppLayout() {
                 ))}
               </select>
             ) : (
-              <span className="font-medium">{currentOrg?.name ?? 'Sin organización'}</span>
+              <span className="font-medium">{currentOrg?.name ?? t('header.noOrg')}</span>
             )}
           </div>
 
           <div className="flex items-center gap-2">
+            <label className="sr-only" htmlFor="locale-select">
+              {t('header.language')}
+            </label>
+            <div className="flex items-center gap-1 rounded-lg border border-slate-200 pl-2 dark:border-slate-700">
+              <Languages className="h-4 w-4 text-slate-400" />
+              <select
+                id="locale-select"
+                value={locale}
+                onChange={(e) => setLocale(e.target.value as Locale)}
+                title={t('header.language')}
+                className="bg-transparent py-1.5 pr-2 text-sm font-medium text-slate-600 outline-none dark:text-slate-300"
+              >
+                <option value="es">{t('header.spanish')}</option>
+                <option value="en">{t('header.english')}</option>
+              </select>
+            </div>
+
             <button
               type="button"
               onClick={toggle}
-              title={theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}
+              title={theme === 'dark' ? t('header.lightMode') : t('header.darkMode')}
               className="btn-ghost h-9 w-9 rounded-lg p-0"
             >
               {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
@@ -61,14 +81,14 @@ export function AppLayout() {
                   {user?.username ?? '—'}
                 </p>
                 <p className="text-[10px] uppercase tracking-wide text-slate-400">
-                  {(user?.roles ?? []).join(' · ') || 'sin rol'}
+                  {(user?.roles ?? []).join(' · ') || '—'}
                 </p>
               </div>
             </div>
 
             <button type="button" onClick={logout} className="btn-secondary">
               <LogOut className="h-4 w-4" />
-              Salir
+              {t('header.logout')}
             </button>
           </div>
         </header>
@@ -79,6 +99,8 @@ export function AppLayout() {
           </div>
         </main>
       </div>
+
+      <ChatWidget />
     </div>
   );
 }

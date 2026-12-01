@@ -1,0 +1,30 @@
+# Entornos virtuales y cachés de Python
+.venv/
+venv/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secretos y variables de entorno (NUNCA van a la imagen)
+.env
+.env.*
+!.env.example
+
+# Logs y temporales
+*.log
+logs/
+*.tmp
+
+# Control de versiones / IDE
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Artefactos de datos locales
+data/
+quarantine/
+reports/

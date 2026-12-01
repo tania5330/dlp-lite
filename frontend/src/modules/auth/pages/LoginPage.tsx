@@ -3,8 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { Shield, Lock, Mail, Eye, EyeOff, Loader2, AlertCircle } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
 import { useToast } from '@/contexts/ToastContext';
+import { useT } from '@/lib/i18n';
 
 export function LoginPage() {
+  const t = useT();
   const [email, setEmail] = useState('admin@example.com');
   const [password, setPassword] = useState('ChangeMe_StrongPass_2025!');
   const [showPassword, setShowPassword] = useState(false);
@@ -21,12 +23,12 @@ export function LoginPage() {
     setErrorMsg(null);
     try {
       await login(email, password);
-      toast.success('Sesión iniciada correctamente');
+      toast.success(t('login.success'));
       navigate('/');
     } catch (err: any) {
-      const msg = err.response?.data?.detail?.message ?? 'Credenciales inválidas o servidor no disponible';
+      const msg = err.response?.data?.detail?.message ?? t('login.invalidCreds');
       setErrorMsg(msg);
-      toast.error('Error de autenticación', msg);
+      toast.error(t('login.authError'), msg);
     } finally {
       setIsLoading(false);
     }
@@ -40,9 +42,7 @@ export function LoginPage() {
             <Shield className="h-8 w-8 text-white" />
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-white">DLP-Lite</h1>
-          <p className="mt-1 text-sm text-slate-400">
-            Plataforma de Prevención de Fuga de Información
-          </p>
+          <p className="mt-1 text-sm text-slate-400">{t('login.subtitle')}</p>
         </div>
 
         {errorMsg && (
@@ -55,7 +55,7 @@ export function LoginPage() {
         <form onSubmit={onSubmit} className="space-y-5">
           <div>
             <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-300">
-              Correo Electrónico
+              {t('login.email')}
             </label>
             <div className="relative">
               <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
@@ -75,7 +75,7 @@ export function LoginPage() {
 
           <div>
             <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-300">
-              Contraseña
+              {t('login.password')}
             </label>
             <div className="relative">
               <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
@@ -108,15 +108,15 @@ export function LoginPage() {
             {isLoading ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
-                <span>Autenticando...</span>
+                <span>{t('login.signingIn')}</span>
               </>
             ) : (
-              <span>Iniciar sesión</span>
+              <span>{t('login.signIn')}</span>
             )}
           </button>
 
           <div className="rounded-xl border border-slate-800 bg-slate-800/40 p-3 text-center text-xs text-slate-400">
-            <span className="font-medium text-slate-300">Acceso predeterminado:</span>
+            <span className="font-medium text-slate-300">{t('login.defaultAccess')}</span>
             <div className="mt-1 font-mono text-slate-300">
               admin@example.com / ChangeMe_StrongPass_2025!
             </div>

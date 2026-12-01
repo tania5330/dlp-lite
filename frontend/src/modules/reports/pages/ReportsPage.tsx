@@ -8,11 +8,12 @@ import { Can } from '@/components/ui/Can';
 import { useToast } from '@/contexts/ToastContext';
 import { saveBlob } from '@/lib/export';
 import { formatDateTime } from '@/lib/severity';
+import { useT } from '@/lib/i18n';
 
-const KINDS: { id: ReportKind; label: string; description: string; icon: typeof FileText }[] = [
-  { id: 'pdf', label: 'PDF operacional', description: 'Informe técnico detallado de hallazgos', icon: FileText },
-  { id: 'word', label: 'Word ejecutivo', description: 'Resumen ejecutivo para dirección', icon: FileType2 },
-  { id: 'excel', label: 'Excel de hallazgos', description: 'Exportación tabular para análisis', icon: FileSpreadsheet },
+const KINDS: { id: ReportKind; labelKey: string; descKey: string; icon: typeof FileText }[] = [
+  { id: 'pdf', labelKey: 'reports.kind.pdfLabel', descKey: 'reports.kind.pdfDesc', icon: FileText },
+  { id: 'word', labelKey: 'reports.kind.wordLabel', descKey: 'reports.kind.wordDesc', icon: FileType2 },
+  { id: 'excel', labelKey: 'reports.kind.excelLabel', descKey: 'reports.kind.excelDesc', icon: FileSpreadsheet },
 ];
 
 const STATUS_CLASS: Record<string, string> = {
@@ -24,6 +25,7 @@ const STATUS_CLASS: Record<string, string> = {
 const EXT: Record<string, string> = { pdf: 'pdf', word: 'docx', excel: 'xlsx' };
 
 export function ReportsPage() {
+  const t = useT();
   const [kind, setKind] = useState<ReportKind>('pdf');
   const qc = useQueryClient();
   const toast = useToast();
@@ -33,10 +35,10 @@ export function ReportsPage() {
   const create = useMutation({
     mutationFn: () => reportsApi.create(kind, {}),
     onSuccess: (r) => {
-      toast.success('Reporte generado', `Estado: ${r.status}`);
+      toast.success(t('reports.toast.generated'), t('reports.toast.statusLabel', { status: r.status }));
       qc.invalidateQueries({ queryKey: ['reports'] });
     },
-    onError: () => toast.error('No se pudo generar el reporte'),
+    onError: () => toast.error(t('reports.toast.generateError')),
   });
 
   const download = useMutation({
@@ -45,18 +47,15 @@ export function ReportsPage() {
       const item = (reports.data?.items ?? []).find((r) => r.id === id);
       saveBlob(blob, `dlp-informe-${item?.kind ?? 'reporte'}-${id.slice(0, 8)}.${EXT[item?.kind ?? 'pdf'] ?? 'bin'}`);
     },
-    onSuccess: () => toast.success('Descarga iniciada'),
-    onError: () => toast.error('No se pudo descargar el reporte'),
+    onSuccess: () => toast.success(t('reports.toast.downloadStarted')),
+    onError: () => toast.error(t('reports.toast.downloadError')),
   });
 
   const items = reports.data?.items ?? [];
 
   return (
     <div className="space-y-5">
-      <PageHeader
-        title="Reportes"
-        subtitle="Exporta la actividad DLP en formatos operativo (PDF), ejecutivo (Word) y analítico (Excel)."
-      />
+      <PageHeader title={t('reports.title')} subtitle={t('reports.subtitle')} />
 
       <div className="grid gap-4 md:grid-cols-3">
         {KINDS.map((k) => {
@@ -81,8 +80,8 @@ export function ReportsPage() {
                   <k.icon className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{k.label}</p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">{k.description}</p>
+                  <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{t(k.labelKey)}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{t(k.descKey)}</p>
                 </div>
               </div>
             </button>
@@ -98,18 +97,18 @@ export function ReportsPage() {
           onClick={() => create.mutate()}
         >
           {create.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
-          Generar reporte
+          {t('reports.generate')}
         </button>
       </Can>
 
       <div className="card overflow-hidden">
         <div className="border-b border-slate-200 px-5 py-3 dark:border-slate-800">
-          <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">Historial de reportes</h3>
+          <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">{t('reports.history')}</h3>
         </div>
         {reports.isLoading ? (
-          <p className="p-8 text-center text-sm text-slate-500">Cargando…</p>
+          <p className="p-8 text-center text-sm text-slate-500">{t('reports.loading')}</p>
         ) : items.length === 0 ? (
-          <p className="p-8 text-center text-sm text-slate-500">Todavía no se han generado reportes.</p>
+          <p className="p-8 text-center text-sm text-slate-500">{t('reports.empty')}</p>
         ) : (
           <ul className="divide-y divide-slate-100 dark:divide-slate-800">
             {items.map((r) => (
@@ -118,7 +117,7 @@ export function ReportsPage() {
                   <div className="flex items-center gap-2">
                     <span className="text-sm font-medium capitalize text-slate-700 dark:text-slate-200">{r.kind}</span>
                     <Badge className={STATUS_CLASS[r.status] ?? 'bg-slate-100 text-slate-600'}>
-                      {r.status}
+                      {t(`status.${r.status}`)}
                     </Badge>
                   </div>
                   <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">
@@ -133,7 +132,7 @@ export function ReportsPage() {
                   onClick={() => download.mutate(r.id)}
                 >
                   <Download className="h-3.5 w-3.5" />
-                  Descargar
+                  {t('reports.download')}
                 </button>
               </li>
             ))}

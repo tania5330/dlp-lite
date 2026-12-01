@@ -13,4 +13,5 @@ COPY app ./app
 COPY alembic.ini .
 
 EXPOSE 8000
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Escucha en $PORT (Render lo inyecta) con fallback a 8000 (Docker Compose/local).
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ShieldAlert, Home } from 'lucide-react';
+import { useT } from '@/lib/i18n';
 
 interface Props {
   code: string;
@@ -8,6 +9,7 @@ interface Props {
 }
 
 export function ErrorPage({ code, title, description }: Props) {
+  const t = useT();
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center text-center">
       <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400">
@@ -18,28 +20,22 @@ export function ErrorPage({ code, title, description }: Props) {
       <p className="mt-2 max-w-md text-sm text-slate-500 dark:text-slate-400">{description}</p>
       <Link to="/" className="btn-primary mt-6">
         <Home className="h-4 w-4" />
-        Volver al panel
+        {t('errors.backHome')}
       </Link>
     </div>
   );
 }
 
 export function ForbiddenPage() {
+  const t = useT();
   return (
-    <ErrorPage
-      code="403"
-      title="Acceso denegado"
-      description="Tu rol actual no cuenta con los permisos necesarios para ver este módulo."
-    />
+    <ErrorPage code="403" title={t('errors.forbiddenTitle')} description={t('errors.forbiddenDesc')} />
   );
 }
 
 export function NotFoundPage() {
+  const t = useT();
   return (
-    <ErrorPage
-      code="404"
-      title="Página no encontrada"
-      description="La ruta solicitada no existe o fue movida."
-    />
+    <ErrorPage code="404" title={t('errors.notFoundTitle')} description={t('errors.notFoundDesc')} />
   );
 }

@@ -1,4 +1,5 @@
 import { ReactNode, useEffect } from 'react';
+import { useT } from '@/lib/i18n';
 
 interface Props {
   open: boolean;
@@ -13,9 +14,10 @@ interface Props {
 }
 
 export function ConfirmDialog({
-  open, title, description, confirmLabel = 'Confirmar', cancelLabel = 'Cancelar',
+  open, title, description, confirmLabel, cancelLabel,
   destructive, onConfirm, onCancel, children,
 }: Props) {
+  const t = useT();
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onCancel(); };
@@ -37,14 +39,14 @@ export function ConfirmDialog({
         {children}
         <div className="mt-6 flex justify-end gap-2">
           <button type="button" onClick={onCancel} className="btn-secondary">
-            {cancelLabel}
+            {cancelLabel ?? t('common.cancel')}
           </button>
           <button
             type="button"
             onClick={() => void onConfirm()}
             className={destructive ? 'btn-danger' : 'btn-primary'}
           >
-            {confirmLabel}
+            {confirmLabel ?? t('common.confirm')}
           </button>
         </div>
       </div>

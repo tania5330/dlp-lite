@@ -8,12 +8,7 @@ import { PageHeader } from '@/components/ui/PageHeader';
 import { Can } from '@/components/ui/Can';
 import { useToast } from '@/contexts/ToastContext';
 import { useOrganization } from '@/contexts/OrganizationContext';
-
-const ROLE_LABEL: Record<string, string> = {
-  administrador: 'Administrador',
-  analista_soc: 'Analista SOC',
-  auditor: 'Auditor',
-};
+import { useT } from '@/lib/i18n';
 
 const ROLE_CLASS: Record<string, string> = {
   administrador: 'bg-purple-100 text-purple-700 dark:bg-purple-500/15 dark:text-purple-300',
@@ -32,6 +27,7 @@ interface FormState {
 }
 
 export function UsersPage() {
+  const t = useT();
   const qc = useQueryClient();
   const toast = useToast();
   const { orgs, currentOrg } = useOrganization();
@@ -49,12 +45,13 @@ export function UsersPage() {
   const create = useMutation({
     mutationFn: () => usersApi.create(form),
     onSuccess: (u) => {
-      toast.success('Usuario creado', u.email);
+      toast.success(t('users.toast.created'), u.email);
       setShowForm(false);
       setForm({ email: '', username: '', password: '', roles: ['analista_soc'], organization_id: currentOrg?.id ?? null });
       qc.invalidateQueries({ queryKey: ['users'] });
     },
-    onError: (e: any) => toast.error('No se pudo crear el usuario', e?.response?.data?.detail?.message ?? ''),
+    onError: (e: any) =>
+      toast.error(t('users.toast.createError'), e?.response?.data?.detail?.message ?? ''),
   });
 
   const toggleRole = (role: string) => {
@@ -67,13 +64,13 @@ export function UsersPage() {
   return (
     <div className="space-y-5">
       <PageHeader
-        title="Usuarios y roles"
-        subtitle="Control de acceso basado en roles (RBAC): administrador, analista SOC y auditor."
+        title={t('users.title')}
+        subtitle={t('users.subtitle')}
         actions={
           <Can permission="user:write">
             <button type="button" className="btn-primary" onClick={() => setShowForm(true)}>
               <UserPlus className="h-4 w-4" />
-              Nuevo usuario
+              {t('users.new')}
             </button>
           </Can>
         }
@@ -83,19 +80,19 @@ export function UsersPage() {
         data={users.data ?? []}
         loading={users.isLoading}
         rowKey={(r) => r.id}
-        emptyMessage="No hay usuarios registrados."
+        emptyMessage={t('common.empty')}
         columns={[
-          { key: 'username', header: 'Usuario', accessor: (r) => r.username },
-          { key: 'email', header: 'Correo', accessor: (r) => r.email },
+          { key: 'username', header: t('users.col.user'), accessor: (r) => r.username },
+          { key: 'email', header: t('users.col.email'), accessor: (r) => r.email },
           {
             key: 'roles',
-            header: 'Roles',
+            header: t('users.col.roles'),
             render: (r) => (
               <div className="flex flex-wrap gap-1.5">
-                {r.roles.length === 0 && <span className="text-xs text-slate-400">sin rol</span>}
+                {r.roles.length === 0 && <span className="text-xs text-slate-400">{t('users.noRole')}</span>}
                 {r.roles.map((role) => (
                   <Badge key={role} className={ROLE_CLASS[role] ?? 'bg-slate-100 text-slate-600'}>
-                    {ROLE_LABEL[role] ?? role}
+                    {t(`users.role.${role}`)}
                   </Badge>
                 ))}
               </div>
@@ -103,13 +100,13 @@ export function UsersPage() {
           },
           {
             key: 'organization_id',
-            header: 'Organización',
+            header: t('users.col.organization'),
             accessor: (r) => r.organization_id ?? 0,
             render: (r) => orgs.find((o) => o.id === r.organization_id)?.name ?? '—',
           },
           {
             key: 'is_active',
-            header: 'Estado',
+            header: t('users.col.status'),
             accessor: (r) => String(r.is_active),
             render: (r) => (
               <Badge
@@ -119,7 +116,7 @@ export function UsersPage() {
                     : 'bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300'
                 }
               >
-                {r.is_active ? 'Activo' : 'Inactivo'}
+                {r.is_active ? t('common.active') : t('common.inactive')}
               </Badge>
             ),
           },
@@ -131,14 +128,14 @@ export function UsersPage() {
           <div className="card w-full max-w-lg animate-fade-in p-6">
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-5 w-5 text-brand-600" />
-              <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Nuevo usuario</h3>
+              <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{t('users.form.title')}</h3>
             </div>
 
             <div className="mt-5 space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                    Usuario
+                    {t('users.form.user')}
                   </label>
                   <input
                     className="input"
@@ -149,7 +146,7 @@ export function UsersPage() {
                 </div>
                 <div>
                   <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                    Organización
+                    {t('users.form.organization')}
                   </label>
                   <select
                     className="input"
@@ -168,7 +165,7 @@ export function UsersPage() {
 
               <div>
                 <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                  Correo
+                  {t('users.form.email')}
                 </label>
                 <input
                   type="email"
@@ -181,20 +178,20 @@ export function UsersPage() {
 
               <div>
                 <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                  Contraseña
+                  {t('users.form.password')}
                 </label>
                 <input
                   type="password"
                   className="input"
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
-                  placeholder="Mínimo 12 caracteres"
+                  placeholder={t('users.form.passwordPlaceholder')}
                 />
               </div>
 
               <div>
                 <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                  Roles
+                  {t('users.form.roles')}
                 </label>
                 <div className="flex flex-wrap gap-2">
                   {ROLES.map((role) => {
@@ -210,7 +207,7 @@ export function UsersPage() {
                             : 'border-slate-200 text-slate-500 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800'
                         }`}
                       >
-                        {ROLE_LABEL[role]}
+                        {t(`users.role.${role}`)}
                       </button>
                     );
                   })}
@@ -220,7 +217,7 @@ export function UsersPage() {
 
             <div className="mt-6 flex justify-end gap-2">
               <button type="button" className="btn-secondary" onClick={() => setShowForm(false)}>
-                Cancelar
+                {t('common.cancel')}
               </button>
               <button
                 type="button"
@@ -229,7 +226,7 @@ export function UsersPage() {
                 onClick={() => create.mutate()}
               >
                 {create.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
-                Crear usuario
+                {t('users.form.create')}
               </button>
             </div>
           </div>

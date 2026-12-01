@@ -1,3 +1,5 @@
+import { useT } from '@/lib/i18n';
+
 interface Props {
   page: number;
   size: number;
@@ -6,6 +8,7 @@ interface Props {
 }
 
 export function Pagination({ page, size, total, onChange }: Props) {
+  const t = useT();
   const pages = Math.max(1, Math.ceil(total / size));
   if (total === 0) return null;
   const from = (page - 1) * size + 1;
@@ -14,7 +17,7 @@ export function Pagination({ page, size, total, onChange }: Props) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
       <p className="text-xs text-slate-500 dark:text-slate-400">
-        Mostrando <b>{from}</b>–<b>{to}</b> de <b>{total}</b>
+        {t('common.showing', { from, to, total })}
       </p>
       <div className="flex items-center gap-2">
         <button
@@ -23,10 +26,10 @@ export function Pagination({ page, size, total, onChange }: Props) {
           disabled={page <= 1}
           onClick={() => onChange(page - 1)}
         >
-          Anterior
+          {t('common.prev')}
         </button>
         <span className="text-xs text-slate-500 dark:text-slate-400">
-          Página {page} / {pages}
+          {t('common.pageOf', { page, pages })}
         </span>
         <button
           type="button"
@@ -34,7 +37,7 @@ export function Pagination({ page, size, total, onChange }: Props) {
           disabled={page >= pages}
           onClick={() => onChange(page + 1)}
         >
-          Siguiente
+          {t('common.next')}
         </button>
       </div>
     </div>

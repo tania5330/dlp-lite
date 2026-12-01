@@ -1,0 +1,43 @@
+# Entornos virtuales y cachés de Python
+.venv/
+venv/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secretos y variables de entorno (NUNCA van a la imagen)
+.env
+.env.*
+!.env.example
+
+# Checkpoints intermedios de entrenamiento (pesados, regenerables)
+checkpoints/
+**/checkpoints/
+
+# Estudios de Optuna (SQLite regenerables)
+optuna_studies/
+results/plots/
+results/curves/*.png
+results/confusion/*.png
+
+# Documentos y borradores de autoría
+*.docx
+_build_*.py
+
+# Logs y temporales
+*.log
+logs/
+*.tmp
+
+# Control de versiones / IDE
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Sistema operativo
+Thumbs.db
+.DS_Store

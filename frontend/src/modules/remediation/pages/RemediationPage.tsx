@@ -11,17 +11,12 @@ import { Can } from '@/components/ui/Can';
 import { useToast } from '@/contexts/ToastContext';
 import { cn } from '@/lib/cn';
 import { formatDateTime } from '@/lib/severity';
-
-const ACTION_LABEL: Record<string, string> = {
-  quarantine: 'Cuarentena',
-  restore: 'Restauración',
-  tag: 'Etiquetado',
-  alert: 'Alerta',
-};
+import { useT } from '@/lib/i18n';
 
 type Tab = 'quarantine' | 'history';
 
 export function RemediationPage() {
+  const t = useT();
   const [tab, setTab] = useState<Tab>('quarantine');
   const qc = useQueryClient();
   const toast = useToast();
@@ -39,12 +34,12 @@ export function RemediationPage() {
   const restore = useMutation({
     mutationFn: (id: number) => remediationApi.restoreFinding(id),
     onSuccess: () => {
-      toast.success('Archivo restaurado desde cuarentena');
+      toast.success(t('remediation.toast.restoreSuccess'));
       qc.invalidateQueries({ queryKey: ['findings'] });
       qc.invalidateQueries({ queryKey: ['remediation'] });
       qc.invalidateQueries({ queryKey: ['dashboard'] });
     },
-    onError: (e: any) => toast.error('No se pudo restaurar', e?.response?.data?.detail?.message ?? ''),
+    onError: (e: any) => toast.error(t('remediation.toast.restoreError'), e?.response?.data?.detail?.message ?? ''),
   });
 
   const quarantined = quarantineFindings.data?.items ?? [];
@@ -52,16 +47,23 @@ export function RemediationPage() {
 
   return (
     <div className="space-y-5">
-      <PageHeader
-        title="Remediación y cuarentena"
-        subtitle="Archivos aislados de forma reversible, etiquetado de hallazgos y trazabilidad de acciones."
-      />
+      <PageHeader title={t('remediation.title')} subtitle={t('remediation.subtitle')} />
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <StatCard label="En cuarentena" value={quarantined.length} tone="purple" icon={<FolderLock className="h-5 w-5" />} />
-        <StatCard label="Acciones registradas" value={actions.data?.total ?? 0} tone="brand" icon={<History className="h-5 w-5" />} />
         <StatCard
-          label="Restauraciones"
+          label={t('remediation.stat.quarantined')}
+          value={quarantined.length}
+          tone="purple"
+          icon={<FolderLock className="h-5 w-5" />}
+        />
+        <StatCard
+          label={t('remediation.stat.actions')}
+          value={actions.data?.total ?? 0}
+          tone="brand"
+          icon={<History className="h-5 w-5" />}
+        />
+        <StatCard
+          label={t('remediation.stat.restores')}
           value={history.filter((a) => a.action_type === 'restore').length}
           tone="emerald"
           icon={<RotateCcw className="h-5 w-5" />}
@@ -71,23 +73,23 @@ export function RemediationPage() {
       <div className="flex gap-2">
         {(
           [
-            { id: 'quarantine', label: 'Archivos en cuarentena', icon: FolderLock },
-            { id: 'history', label: 'Historial de acciones', icon: History },
+            { id: 'quarantine', label: t('remediation.tab.quarantine'), icon: FolderLock },
+            { id: 'history', label: t('remediation.tab.history'), icon: History },
           ] as const
-        ).map((t) => (
+        ).map((tabItem) => (
           <button
-            key={t.id}
+            key={tabItem.id}
             type="button"
-            onClick={() => setTab(t.id)}
+            onClick={() => setTab(tabItem.id)}
             className={cn(
               'btn',
-              tab === t.id
+              tab === tabItem.id
                 ? 'bg-brand-600 text-white hover:bg-brand-700'
                 : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800',
             )}
           >
-            <t.icon className="h-4 w-4" />
-            {t.label}
+            <tabItem.icon className="h-4 w-4" />
+            {tabItem.label}
           </button>
         ))}
       </div>
@@ -97,18 +99,18 @@ export function RemediationPage() {
           data={quarantined}
           loading={quarantineFindings.isLoading}
           rowKey={(r) => r.id}
-          emptyMessage="No hay hallazgos en cuarentena actualmente."
+          emptyMessage={t('remediation.emptyQuarantine')}
           columns={[
             {
               key: 'severity',
-              header: 'Severidad',
+              header: t('remediation.col.severity'),
               accessor: (r) => r.severity,
               render: (r) => <SeverityBadge severity={r.severity} />,
             },
-            { key: 'data_type', header: 'Tipo', accessor: (r) => r.data_type },
+            { key: 'data_type', header: t('remediation.col.type'), accessor: (r) => r.data_type },
             {
               key: 'file_path',
-              header: 'Archivo aislado',
+              header: t('remediation.col.isolatedFile'),
               accessor: (r) => r.file_path ?? '',
               className: 'max-w-[340px]',
               render: (r) => (
@@ -119,13 +121,13 @@ export function RemediationPage() {
             },
             {
               key: 'status',
-              header: 'Estado',
+              header: t('remediation.col.status'),
               accessor: (r) => r.status,
               render: (r) => <StatusBadge status={r.status} />,
             },
             {
               key: 'detected_at',
-              header: 'Detectado',
+              header: t('remediation.col.detected'),
               accessor: (r) => r.detected_at ?? '',
               render: (r) => <span className="whitespace-nowrap text-xs">{formatDateTime(r.detected_at)}</span>,
             },
@@ -140,7 +142,7 @@ export function RemediationPage() {
                     onClick={() => restore.mutate(r.id)}
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
-                    Restaurar
+                    {t('remediation.restore')}
                   </button>
                 </Can>
               ),
@@ -152,28 +154,28 @@ export function RemediationPage() {
           data={history}
           loading={actions.isLoading}
           rowKey={(r) => r.id}
-          emptyMessage="Aún no se han ejecutado acciones de remediación."
+          emptyMessage={t('remediation.emptyHistory')}
           columns={[
             {
               key: 'action_type',
-              header: 'Acción',
+              header: t('remediation.col.action'),
               accessor: (r) => r.action_type,
               render: (r) => (
                 <span className="font-medium text-slate-700 dark:text-slate-200">
-                  {ACTION_LABEL[r.action_type] ?? r.action_type}
+                  {t(`remediation.action.${r.action_type}`)}
                 </span>
               ),
             },
             {
               key: 'severity',
-              header: 'Severidad',
+              header: t('remediation.col.severity'),
               accessor: (r) => r.severity ?? '',
               render: (r) => (r.severity ? <SeverityBadge severity={r.severity} /> : '—'),
             },
-            { key: 'data_type', header: 'Tipo', accessor: (r) => r.data_type ?? '—' },
+            { key: 'data_type', header: t('remediation.col.type'), accessor: (r) => r.data_type ?? '—' },
             {
               key: 'file_path',
-              header: 'Archivo',
+              header: t('remediation.col.file'),
               accessor: (r) => r.file_path ?? '',
               className: 'max-w-[300px]',
               render: (r) => (
@@ -182,10 +184,10 @@ export function RemediationPage() {
                 </span>
               ),
             },
-            { key: 'actor_username', header: 'Actor', accessor: (r) => r.actor_username ?? '—' },
+            { key: 'actor_username', header: t('remediation.col.actor'), accessor: (r) => r.actor_username ?? '—' },
             {
               key: 'created_at',
-              header: 'Fecha',
+              header: t('remediation.col.date'),
               sortable: true,
               accessor: (r) => r.created_at ?? '',
               render: (r) => <span className="whitespace-nowrap text-xs">{formatDateTime(r.created_at)}</span>,

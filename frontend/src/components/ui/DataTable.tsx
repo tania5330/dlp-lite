@@ -1,6 +1,7 @@
 import { ReactNode, useMemo, useState } from 'react';
 import { ArrowDown, ArrowUp, ChevronsUpDown } from 'lucide-react';
 import { cn } from '@/lib/cn';
+import { useT } from '@/lib/i18n';
 
 export interface Column<T> {
   key: string;
@@ -21,8 +22,9 @@ interface Props<T> {
 }
 
 export function DataTable<T>({
-  data, columns, rowKey, onRowClick, emptyMessage = 'Sin datos', loading,
+  data, columns, rowKey, onRowClick, emptyMessage, loading,
 }: Props<T>) {
+  const t = useT();
   const [sort, setSort] = useState<{ key: string; dir: 'asc' | 'desc' } | null>(null);
 
   const sorted = useMemo(() => {
@@ -42,7 +44,7 @@ export function DataTable<T>({
   if (loading) {
     return (
       <div className="card p-10 text-center text-sm text-slate-500 dark:text-slate-400">
-        Cargando…
+        {t('common.loading')}
       </div>
     );
   }
@@ -50,7 +52,7 @@ export function DataTable<T>({
   if (!sorted.length) {
     return (
       <div className="card p-10 text-center text-sm text-slate-500 dark:text-slate-400">
-        {emptyMessage}
+        {emptyMessage ?? t('common.empty')}
       </div>
     );
   }
