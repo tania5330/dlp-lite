@@ -134,8 +134,10 @@ services:
     # Plan `free`: NO se necesita disco persistente. Los pesos del modelo se
     # versionan con Git LFS (.gitattributes) y se hornean en la imagen; las figuras
     # PNG y el reporte se regeneran en el build (populate_streamlit.py). Todo el
-    # contenido por defecto vive en la imagen. Si torch+BERT provoca OOM en 512 MB,
-    # subir a Starter (más RAM); el disco sigue sin ser necesario.
+    # contenido por defecto vive en la imagen. La carga del modelo es PEREZOSA (solo
+    # al usar Inferencia), así que el dashboard arranca en 512 MB. Para más RAM hay que
+    # ir a Standard (2 GB, ~$25/mo): free y Starter comparten 512 MB. El disco sigue
+    # sin ser necesario.
     plan: free
     region: oregon
     dockerfilePath: ./motor_ia/Dockerfile

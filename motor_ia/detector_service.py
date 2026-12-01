@@ -3,9 +3,8 @@
 Responsabilidades
 -----------------
 1. Cargar **un único** modelo activo (singleton thread-safe) para no recargar pesos en
-   cada re-ejecución de Streamlit. Desde `app.py` se envuelve además con
-   ``@st.cache_resource`` (ver ``app.py``), de modo que la carga ocurre una sola vez
-   por proceso/ sesión.
+   cada re-ejecución de Streamlit. La carga es **perezosa**: ocurre la primera vez que
+   se usa (pestaña Inferencia o ``/detect``), nunca al arrancar.
 2. Predecir entidades PII sobre texto en español y normalizarlas al esquema de hallazgos
    que espera el backend de DLP-lite:
    ``{type, category, severity, snippet, confidence, source}``.

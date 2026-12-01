@@ -33,8 +33,10 @@ Diagrama de flujo textual
 
 Modelo de ejecución
 ===================
-- El modelo se carga UNA sola vez con ``@st.cache_resource`` (evita recargas en cada
-  re-ejecución de Streamlit).
+- **Carga perezosa**: el modelo NO se carga al arrancar. Las pestañas de resultados
+  (EDA…Reportes) leen los JSON precargados. El modelo se carga por primera vez (y una sola
+  vez por proceso, singleton de ``detector_service``) al usar la pestaña Inferencia o el
+  ``/detect`` del API, para arrancar con poca RAM (free/Starter, 512 MB).
 - El API interno (FastAPI, 8502) corre como proceso aparte con ``uvicorn``. Si se desea
   un único proceso, exportar ``MOTOR_IA_EMBED_API=1`` para levantarlo en un hilo.
 """
@@ -53,7 +55,6 @@ if str(_PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(_PROJECT_ROOT))
 
 from config import settings  # noqa: E402
-from detector_service import get_detector  # noqa: E402
 from integrations.dlp_backend_client import DLPBackendClient  # noqa: E402
 from integrations.langflow_client import LangFlowClient  # noqa: E402
 from integrations.n8n_client import N8NClient  # noqa: E402
@@ -69,15 +70,6 @@ from tabs import (  # noqa: E402
 )
 
 st.set_page_config(page_title="DLP-lite · Motor de IA", page_icon="🛡️", layout="wide")
-
-
-# --------------------------------------------------------------- caché de recursos
-@st.cache_resource(show_spinner="Cargando modelo (una sola vez)…")
-def load_detector():
-    """Carga el modelo una única vez por proceso y lo comparte entre re-ejecuciones."""
-    detector = get_detector()
-    detector.ensure_loaded()
-    return detector
 
 
 def _start_api_thread() -> None:
@@ -127,20 +119,18 @@ def _sidebar() -> None:
 def main() -> None:
     _sidebar()
 
-    detector = load_detector()
-    st.session_state["active_model_label"] = detector.active_model
+    # Carga PEREZOSA: no se carga el modelo al arrancar. Las pestañas de resultados
+    # (EDA…Reportes) leen los JSON precargados y funcionan sin cargar los ~417 MB del
+    # modelo. La carga ocurre solo al usar la pestaña Inferencia (o el /detect del API),
+    # vía detector_service.predict() → ensure_loaded(). Así el dashboard arranca en
+    # planes con poca RAM (free/Starter, 512 MB).
+    st.session_state["active_model_label"] = settings.active_model
 
     st.title("Motor de IA · Detección de PII en español")
     st.caption(
         "Streamlit → n8n (webhooks) · LangFlow (inferencia semántica) · "
         "DLP-lite backend (POST /detect en el puerto 8502)."
     )
-    if not detector.is_ready():
-        st.warning(
-            "El modelo local no está cargado "
-            f"({detector.load_error}). La pestaña Inferencia usará LangFlow y, si falla, "
-            "un fallback heurístico explícito."
-        )
 
     tab_eda, tab_train, tab_hyper, tab_model, tab_cv, tab_stats, tab_reports, tab_infer = st.tabs(
         ["EDA", "Entrenamiento", "Hiperparámetros", "Selección de modelo", "Validación cruzada",

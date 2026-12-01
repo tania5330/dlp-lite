@@ -202,6 +202,11 @@ Referencia completa en [.env.example](file:///c:/SOFTWARE/SEGURIDAD/dlp-lite/.en
 - **Sin disco persistente:** el despliegue es gratuito (plan `free`). Toda la precarga
   (JSON, figuras PNG, pesos) vive en la imagen; el contenedor es efímero y se
   reconstruye/reinicia sin perder nada.
+- **Carga perezosa del modelo:** el motor IA **no** carga los pesos al arrancar; las
+  pestañas de resultados (EDA…Reportes) leen los JSON precargados. El modelo se carga al
+  primer uso de la pestaña Inferencia (o `/detect`), una sola vez por proceso. Por eso el
+  dashboard arranca en 512 MB (free/Starter); si la inferencia diera OOM, subir a
+  **Standard (2 GB, ~$25/mo)** — free y Starter comparten 512 MB.
 
 > Alternativa sin LFS: alojar los pesos en un bucket (S3/GCS) y descargarlos al arrancar
 > el contenedor a un FS efímero (no persistente), con `curl` en un step del Dockerfile.
